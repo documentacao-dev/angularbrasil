@@ -91,7 +91,7 @@ const email = new FormControl<string | null>(null);
 email.setValue('angularrox@gmail.com');
 ```
 
-## `FormArray`: Coleções dinâmicas e homogêneas {#formarray-dynamic-homogenous-collections}
+## `FormArray`: Coleções dinâmicas e homogêneas {#formarray-dynamic-homogeneous-collections}
 
 Um `FormArray` contém uma lista aberta de controls. O parâmetro de tipo corresponde ao tipo de cada control interno:
 

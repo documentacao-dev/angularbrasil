@@ -130,9 +130,39 @@ TIP: Leia propriedades específicas, como `ctx.params()['id']`, em vez de retorn
 
 ## Execução paralela {#parallel-execution}
 
-Os resolvers de dados são executados sequencialmente, do pai para o filho. Se o resolver de uma rota pai levar 200 ms e o de uma rota filha levar 300 ms, a navegação fica bloqueada por 500 ms.
+Os resolvers de dados são executados sequencialmente, do pai para o filho. Se o resolver de uma rota pai levar 200 ms, o de uma rota filha levar 300 ms e o de uma rota neta levar 200 ms, a navegação fica bloqueada por 700 ms.
 
 Os recursos de rota ao longo da hierarquia de rotas correspondidas são executados simultaneamente, então a mesma navegação é concluída em 300 ms, o tempo do recurso mais lento. Os recursos que dependem de dados de uma rota ancestral também são configurados imediatamente, em vez de esperar; veja [Encadeando um recurso a partir de um recurso ancestral](#chaining-a-resource-off-an-ancestor-resource).
+
+```mermaid
+---
+displayMode: compact
+config:
+  gantt:
+    useWidth: 860
+    leftPadding: 195
+    rightPadding: 40
+    barHeight: 34
+    barGap: 4
+    fontSize: 14
+    sectionFontSize: 14
+---
+gantt
+  dateFormat x
+  axisFormat %Lms
+  tickInterval 100millisecond
+  todayMarker off
+  section Data resolvers (700ms)
+    Parent (200ms)     : 0, 200
+    Child (300ms)      : active, 200, 500
+    Grandchild (200ms) : done, 500, 700
+    Route activates    : milestone, 699, 699
+  section Route resources (300ms)
+    Parent (200ms)     : 0, 200
+    Child (300ms)      : active, 0, 300
+    Grandchild (200ms) : done, 0, 200
+    Route activates    : milestone, 300, 300
+```
 
 ## Herança de recursos {#resource-inheritance}
 

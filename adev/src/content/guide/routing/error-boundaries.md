@@ -159,9 +159,8 @@ export class UserProfile {
 
 Quando um `RedirectCommand` é lançado:
 
-1. O `RouterOutlet` captura o comando e inicia a navegação para o destino de redirecionamento especificado.
-2. Se existirem outlets aninhados ou blocos de error boundary de template, o Angular deduplica o comando para garantir que a navegação seja disparada apenas uma vez.
-3. O component de erro (se configurado) é renderizado durante a transição.
+- O `RouterOutlet` captura o comando e inicia a navegação para o destino de redirecionamento especificado.
+- O component de erro (se configurado) é renderizado durante a transição.
 
 NOTE: Se um `RedirectCommand` for lançado e nenhum `errorComponent` estiver configurado, o router inicia a navegação e intencionalmente descarta o erro, para que ele não seja registrado como falha pelo `ErrorHandler` global.
 
