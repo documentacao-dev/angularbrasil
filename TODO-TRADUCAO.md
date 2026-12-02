@@ -184,7 +184,7 @@ planos de `plan/`, que ficam como histórico.
 - [x] `guide/di/defining-dependency-providers.md` (907 linhas)
 - [x] `guide/di/dependency-injection-context.md` (87 linhas)
 - [x] `guide/di/di-in-action.md` (85 linhas)
-- [x] `guide/di/hierarchical-dependency-injection.md` (1207 linhas)
+- [x] `guide/di/hierarchical-dependency-injection.md` (1205 linhas)
 - [x] `guide/di/lazy-loading-services.md` (84 linhas)
 - [x] `guide/di/lightweight-injection-tokens.md` (187 linhas)
 - [x] `guide/di/overview.md` (155 linhas)
@@ -256,10 +256,10 @@ planos de `plan/`, que ficam como histórico.
 
 - [x] `guide/routing/common-router-tasks.md` (240 linhas)
 - [x] `guide/routing/customizing-route-behavior.md` (692 linhas)
-- [x] `guide/routing/data-fetching-with-resources.md` (376 linhas)
+- [x] `guide/routing/data-fetching-with-resources.md` (406 linhas)
 - [x] `guide/routing/data-resolvers.md` (357 linhas)
 - [x] `guide/routing/define-routes.md` (404 linhas)
-- [x] `guide/routing/error-boundaries.md` (184 linhas)
+- [x] `guide/routing/error-boundaries.md` (183 linhas)
 - [x] `guide/routing/lifecycle-and-events.md` (244 linhas)
 - [x] `guide/routing/loading-strategies.md` (98 linhas)
 - [x] `guide/routing/navigate-to-routes.md` (274 linhas)
@@ -397,7 +397,7 @@ planos de `plan/`, que ficam como histórico.
 
 ### `tools/libraries` (4/4)
 
-- [x] `tools/libraries/angular-package-format.md` (356 linhas)
+- [x] `tools/libraries/angular-package-format.md` (358 linhas)
 - [x] `tools/libraries/creating-libraries.md` (460 linhas)
 - [x] `tools/libraries/overview.md` (35 linhas)
 - [x] `tools/libraries/using-libraries.md` (170 linhas)
