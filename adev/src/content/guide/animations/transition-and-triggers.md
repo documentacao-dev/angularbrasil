@@ -1,305 +1,304 @@
-<!-- ia-translate: true -->
-# Transições e triggers de animação
+# Animation transitions and triggers
 
-IMPORTANT: O pacote `@angular/animations` agora está depreciado. A equipe do Angular recomenda usar CSS nativo com `animate.enter` e `animate.leave` para animações em todos os códigos novos. Saiba mais no novo [guia de animação](guide/animations) de entrada e saída. Veja também [Migrando do pacote de Animations do Angular](guide/animations/migration) para aprender como você pode começar a migrar para animações CSS puras em suas aplicações.
+IMPORTANT: The `@angular/animations` package is now deprecated. The Angular team recommends using native CSS with `animate.enter` and `animate.leave` for animations for all new code. Learn more at the new enter and leave [animation guide](guide/animations). Also see [Migrating away from Angular's Animations package](guide/animations/migration) to learn how you can start migrating to pure CSS animations in your apps.
 
-Este guia aprofunda os estados de transição especiais, como o wildcard `*` e o `void`. Ele também mostra como esses estados são usados para elementos que entram e saem de uma view.
-Esta seção também explora múltiplos triggers de animação, callbacks de animação e animações baseadas em sequência usando keyframes.
+This guide goes into depth on special transition states such as the `*` wildcard and `void`. It also shows how these states are used for elements entering and leaving a view.
+This section also explores multiple animation triggers, animation callbacks, and sequence-based animation using keyframes.
 
-## Estados predefinidos e correspondência com wildcard {#predefined-states-and-wildcard-matching}
+## Predefined states and wildcard matching
 
-No Angular, os estados de transição podem ser definidos explicitamente pela função [`state()`](api/animations/state) ou usando os estados predefinidos `*` (wildcard) e `void`.
+In Angular, transition states can be defined explicitly through the [`state()`](api/animations/state) function, or using the predefined `*` wildcard and `void` states.
 
-### Estado wildcard {#wildcard-state}
+### Wildcard state
 
-Um asterisco `*`, ou _wildcard_, corresponde a qualquer estado de animação.
-Isso é útil para definir transições que se aplicam independentemente do estado inicial ou final do elemento HTML.
+An asterisk `*` or _wildcard_ matches any animation state.
+This is useful for defining transitions that apply regardless of the HTML element's start or end state.
 
-Por exemplo, uma transição `open => *` se aplica quando o estado do elemento muda de open para qualquer outro estado.
+For example, a transition of `open => *` applies when the element's state changes from open to anything else.
 
 <img alt="wildcard state expressions" src="assets/images/guide/animations/wildcard-state-500.png">
 
-O código a seguir é outro exemplo que usa o estado wildcard junto com o exemplo anterior, que usa os estados `open` e `closed`.
-Em vez de definir cada par de transição estado a estado, qualquer transição para `closed` leva 1 segundo, e qualquer transição para `open` leva 0,5 segundo.
+The following is another code sample using the wildcard state together with the previous example using the `open` and `closed` states.
+Instead of defining each state-to-state transition pair, any transition to `closed` takes 1 second, and any transition to `open` takes 0.5 seconds.
 
-Isso permite adicionar novos estados sem precisar incluir transições separadas para cada um.
+This allows the addition of new states without having to include separate transitions for each one.
 
 <docs-code header="open-close.ts" path="adev/src/content/examples/animations/src/app/open-close.ts" region="trigger-wildcard1"/>
 
-Use a sintaxe de seta dupla para especificar transições estado a estado nas duas direções.
+Use a double arrow syntax to specify state-to-state transitions in both directions.
 
 <docs-code header="open-close.ts" path="adev/src/content/examples/animations/src/app/open-close.ts" region="trigger-wildcard2"/>
 
-### Use o estado wildcard com múltiplos estados de transição {#use-wildcard-state-with-multiple-transition-states}
+### Use wildcard state with multiple transition states
 
-No exemplo do botão de dois estados, o wildcard não é tão útil, porque há apenas dois estados possíveis, `open` e `closed`.
-Em geral, use estados wildcard quando um elemento tiver vários estados potenciais para os quais possa mudar.
-Se o botão pode mudar de `open` para `closed` ou para algo como `inProgress`, usar um estado wildcard pode reduzir a quantidade de código necessária.
+In the two-state button example, the wildcard isn't that useful because there are only two possible states, `open` and `closed`.
+In general, use wildcard states when an element has multiple potential states that it can change to.
+If the button can change from `open` to either `closed` or something like `inProgress`, using a wildcard state could reduce the amount of coding needed.
 
 <img alt="wildcard state with 3 states" src="assets/images/guide/animations/wildcard-3-states.png">
 
 <docs-code header="open-close.ts" path="adev/src/content/examples/animations/src/app/open-close.ts" region="trigger-transition"/>
 
-A transição `* => *` se aplica quando ocorre qualquer mudança entre dois estados.
+The `* => *` transition applies when any change between two states takes place.
 
-As transições são correspondidas na ordem em que são definidas.
-Assim, você pode aplicar outras transições por cima da transição `* => *`.
-Por exemplo, defina mudanças de estilo ou animações que se apliquem apenas a `open => closed` e, em seguida, use `* => *` como fallback para os pares de estados que não foram especificados de outra forma.
+Transitions are matched in the order in which they are defined.
+Thus, you can apply other transitions on top of the `* => *` transition.
+For example, define style changes or animations that would apply just to `open => closed`, then use `* => *` as a fallback for state pairings that aren't otherwise called out.
 
-Para isso, liste as transições mais específicas _antes_ de `* => *`.
+To do this, list the more specific transitions _before_ `* => *`.
 
-### Use wildcards com estilos {#use-wildcards-with-styles}
+### Use wildcards with styles
 
-Use o wildcard `*` com um estilo para dizer à animação que use o valor atual desse estilo e anime a partir dele.
-O wildcard é um valor de fallback usado quando o estado animado não está declarado dentro do trigger.
+Use the wildcard `*` with a style to tell the animation to use whatever the current style value is, and animate with that.
+Wildcard is a fallback value that's used if the state being animated isn't declared within the trigger.
 
 <docs-code header="open-close.ts" path="adev/src/content/examples/animations/src/app/open-close.ts" region="transition4"/>
 
-### Estado void {#void-state}
+### Void state
 
-Use o estado `void` para configurar transições de um elemento que está entrando ou saindo de uma página.
-Veja [Animando a entrada e a saída de uma view](guide/legacy-animations/transition-and-triggers#aliases-enter-and-leave).
+Use the `void` state to configure transitions for an element that is entering or leaving a page.
+See [Animating entering and leaving a view](guide/legacy-animations/transition-and-triggers#aliases-enter-and-leave).
 
-### Combine os estados wildcard e void {#combine-wildcard-and-void-states}
+### Combine wildcard and void states
 
-Combine os estados wildcard e void em uma transição para disparar animações que entram e saem da página:
+Combine wildcard and void states in a transition to trigger animations that enter and leave the page:
 
-- Uma transição `* => void` se aplica quando o elemento sai de uma view, independentemente do estado em que estava antes de sair
-- Uma transição `void => *` se aplica quando o elemento entra em uma view, independentemente do estado que ele assume ao entrar
-- O estado wildcard `*` corresponde a _qualquer_ estado, incluindo `void`
+- A transition of `* => void` applies when the element leaves a view, regardless of what state it was in before it left
+- A transition of `void => *` applies when the element enters a view, regardless of what state it assumes when entering
+- The wildcard state `*` matches to _any_ state, including `void`
 
-## Animando a entrada e a saída de uma view {#animate-entering-and-leaving-a-view}
+## Animate entering and leaving a view
 
-Esta seção mostra como animar elementos que entram ou saem de uma página.
+This section shows how to animate elements entering or leaving a page.
 
-Adicione um novo comportamento:
+Add a new behavior:
 
-- Quando você adiciona um herói à lista de heróis, ele aparece voando para dentro da página pela esquerda
-- Quando você remove um herói da lista, ele sai voando pela direita
+- When you add a hero to the list of heroes, it appears to fly onto the page from the left
+- When you remove a hero from the list, it appears to fly out to the right
 
 <docs-code header="hero-list-enter-leave.ts" path="adev/src/content/examples/animations/src/app/hero-list-enter-leave.ts" region="animationdef"/>
 
-No código anterior, você aplicou o estado `void` quando o elemento HTML não está anexado a uma view.
+In the preceding code, you applied the `void` state when the HTML element isn't attached to a view.
 
-## Aliases :enter e :leave {#aliases-enter-and-leave}
+## Aliases :enter and :leave
 
-`:enter` e `:leave` são aliases para as transições `void => *` e `* => void`.
-Esses aliases são usados por várias funções de animação.
+`:enter` and `:leave` are aliases for the `void => *` and `* => void` transitions.
+These aliases are used by several animation functions.
 
 ```ts {hideCopy}
 
-transition ( ':enter', [ … ] ); // alias para void => _
-transition ( ':leave', [ … ] ); // alias para _ => void
+transition ( ':enter', [ … ] ); // alias for void => *
+transition ( ':leave', [ … ] ); // alias for * => void
 
 ```
 
-É mais difícil segmentar um elemento que está entrando em uma view, porque ele ainda não está no DOM.
-Use os aliases `:enter` e `:leave` para segmentar elementos HTML que são inseridos ou removidos de uma view.
+It's harder to target an element that is entering a view because it isn't in the DOM yet.
+Use the aliases `:enter` and `:leave` to target HTML elements that are inserted or removed from a view.
 
-### Use `*ngIf` e `*ngFor` com :enter e :leave {#use-ngif-and-ngfor-with-enter-and-leave}
+### Use `*ngIf` and `*ngFor` with :enter and :leave
 
-A transição `:enter` é executada quando quaisquer views de `*ngIf` ou `*ngFor` são colocadas na página, e `:leave` é executada quando essas views são removidas da página.
+The `:enter` transition runs when any `*ngIf` or `*ngFor` views are placed on the page, and `:leave` runs when those views are removed from the page.
 
-IMPORTANT: Os comportamentos de entrada e saída às vezes podem ser confusos.
-Como regra prática, considere que qualquer elemento adicionado ao DOM pelo Angular passa pela transição `:enter`. Apenas elementos removidos diretamente do DOM pelo Angular passam pela transição `:leave`. Por exemplo, a view de um elemento é removida do DOM porque seu pai está sendo removido do DOM.
+IMPORTANT: Entering/leaving behaviors can sometimes be confusing.
+As a rule of thumb consider that any element being added to the DOM by Angular passes via the `:enter` transition. Only elements being directly removed from the DOM by Angular pass via the `:leave` transition. For example, an element's view is removed from the DOM because its parent is being removed from the DOM.
 
-Este exemplo tem um trigger especial para a animação de entrada e saída chamado `myInsertRemoveTrigger`.
-O template HTML contém o seguinte código.
+This example has a special trigger for the enter and leave animation called `myInsertRemoveTrigger`.
+The HTML template contains the following code.
 
 <docs-code header="insert-remove.html" path="adev/src/content/examples/animations/src/app/insert-remove.html" region="insert-remove"/>
 
-No arquivo do component, a transição `:enter` define uma opacidade inicial de 0. Em seguida, ela anima essa opacidade para 1 à medida que o elemento é inserido na view.
+In the component file, the `:enter` transition sets an initial opacity of 0. It then animates it to change that opacity to 1 as the element is inserted into the view.
 
 <docs-code header="insert-remove.ts" path="adev/src/content/examples/animations/src/app/insert-remove.ts" region="enter-leave-trigger"/>
 
-Observe que este exemplo não precisa usar [`state()`](api/animations/state).
+Note that this example doesn't need to use [`state()`](api/animations/state).
 
-## Transições :increment e :decrement {#transition-increment-and-decrement}
+## Transition :increment and :decrement
 
-A função `transition()` aceita outros valores de seletor, `:increment` e `:decrement`.
-Use-os para iniciar uma transição quando um valor numérico aumentar ou diminuir.
+The `transition()` function takes other selector values, `:increment` and `:decrement`.
+Use these to kick off a transition when a numeric value has increased or decreased in value.
 
-HELPFUL: O exemplo a seguir usa os métodos `query()` e `stagger()`.
-Para mais informações sobre esses métodos, veja a página sobre [sequências complexas](guide/legacy-animations/complex-sequences).
+HELPFUL: The following example uses `query()` and `stagger()` methods.
+For more information on these methods, see the [complex sequences](guide/legacy-animations/complex-sequences) page.
 
 <docs-code header="hero-list-page.ts" path="adev/src/content/examples/animations/src/app/hero-list-page.ts" region="increment"/>
 
-## Valores booleanos em transições {#boolean-values-in-transitions}
+## Boolean values in transitions
 
-Se um trigger contém um valor booleano como valor de binding, esse valor pode ser comparado usando uma expressão `transition()` que compara `true` e `false`, ou `1` e `0`.
+If a trigger contains a Boolean value as a binding value, then this value can be matched using a `transition()` expression that compares `true` and `false`, or `1` and `0`.
 
 <docs-code header="open-close.html" path="adev/src/content/examples/animations/src/app/open-close.2.html" region="trigger-boolean"/>
 
-No trecho de código anterior, o template HTML vincula um elemento `<div>` a um trigger chamado `openClose`, com uma expressão de status `isOpen` e valores possíveis de `true` e `false`.
-Esse padrão é uma alternativa à prática de criar dois estados nomeados, como `open` e `close`.
+In the code snippet above, the HTML template binds a `<div>` element to a trigger named `openClose` with a status expression of `isOpen`, and with possible values of `true` and `false`.
+This pattern is an alternative to the practice of creating two named states like `open` and `close`.
 
-Dentro dos metadados do `@Component`, na propriedade `animations:`, quando o estado é avaliado como `true`, a altura do elemento HTML associado é um estilo wildcard ou padrão.
-Nesse caso, a animação usa a altura que o elemento já tinha antes de a animação começar.
-Quando o elemento está `closed`, ele é animado para uma altura de 0, o que o torna invisível.
+Inside the `@Component` metadata under the `animations:` property, when the state evaluates to `true`, the associated HTML element's height is a wildcard style or default.
+In this case, the animation uses whatever height the element already had before the animation started.
+When the element is `closed`, the element gets animated to a height of 0, which makes it invisible.
 
 <docs-code header="open-close.ts" path="adev/src/content/examples/animations/src/app/open-close.2.ts" region="trigger-boolean"/>
 
-## Múltiplos triggers de animação {#multiple-animation-triggers}
+## Multiple animation triggers
 
-Você pode definir mais de um trigger de animação para um component.
-Anexe triggers de animação a elementos diferentes, e as relações pai-filho entre os elementos afetam como e quando as animações são executadas.
+You can define more than one animation trigger for a component.
+Attach animation triggers to different elements, and the parent-child relationships among the elements affect how and when the animations run.
 
-### Animações pai-filho {#parent-child-animations}
+### Parent-child animations
 
-Sempre que uma animação é disparada no Angular, a animação do pai tem prioridade e as animações dos filhos são bloqueadas.
-Para que uma animação filha seja executada, a animação do pai deve consultar cada um dos elementos que contêm animações filhas. Em seguida, ela deixa as animações serem executadas usando a função [`animateChild()`](api/animations/animateChild).
+Each time an animation is triggered in Angular, the parent animation always gets priority and child animations are blocked.
+For a child animation to run, the parent animation must query each of the elements containing child animations. It then lets the animations run using the [`animateChild()`](api/animations/animateChild) function.
 
-#### Desabilitar uma animação em um elemento HTML {#disable-an-animation-on-an-html-element}
+#### Disable an animation on an HTML element
 
-Um binding especial de controle de animação chamado `@.disabled` pode ser colocado em um elemento HTML para desativar as animações desse elemento, assim como em quaisquer elementos aninhados.
-Quando verdadeiro, o binding `@.disabled` impede que todas as animações sejam renderizadas.
+A special animation control binding called `@.disabled` can be placed on an HTML element to turn off animations on that element, as well as any nested elements.
+When true, the `@.disabled` binding prevents all animations from rendering.
 
-O exemplo de código a seguir mostra como usar esse recurso.
+The following code sample shows how to use this feature.
 
 <docs-code-multifile>
     <docs-code header="open-close.html" path="adev/src/content/examples/animations/src/app/open-close.4.html" region="toggle-animation"/>
     <docs-code header="open-close.ts" path="adev/src/content/examples/animations/src/app/open-close.4.ts" region="toggle-animation" language="typescript"/>
 </docs-code-multifile>
 
-Quando o binding `@.disabled` é true, o trigger `@childAnimation` não é acionado.
+When the `@.disabled` binding is true, the `@childAnimation` trigger doesn't kick off.
 
-Quando um elemento dentro de um template HTML tem as animações desativadas pelo host binding `@.disabled`, as animações também são desativadas em todos os elementos internos.
-Você não pode desativar seletivamente várias animações em um único elemento.<!-- vale off -->
+When an element within an HTML template has animations turned off using the `@.disabled` host binding, animations are turned off on all inner elements as well.
+You can't selectively turn off multiple animations on a single element.<!-- vale off -->
 
-Animações filhas seletivas ainda podem ser executadas em um pai desabilitado de uma das seguintes formas:
+A selective child animations can still be run on a disabled parent in one of the following ways:
 
-- Uma animação do pai pode usar a função [`query()`](api/animations/query) para coletar elementos internos localizados em áreas desabilitadas do template HTML.
-Esses elementos ainda podem ser animados.
+- A parent animation can use the [`query()`](api/animations/query) function to collect inner elements located in disabled areas of the HTML template.
+Those elements can still animate.
 <!-- vale on -->
 
-- Uma animação filha pode ser consultada por um pai e, depois, animada com a função `animateChild()`
+- A child animation can be queried by a parent and then later animated with the `animateChild()` function
 
-#### Desabilitar todas as animações {#disable-all-animations}
+#### Disable all animations
 
-Para desativar todas as animações de uma aplicação Angular, coloque o host binding `@.disabled` no component Angular de nível mais alto.
+To turn off all animations for an Angular application, place the `@.disabled` host binding on the topmost Angular component.
 
 <docs-code header="app.ts" path="adev/src/content/examples/animations/src/app/app.ts" region="toggle-app-animations"/>
 
-HELPFUL: Desabilitar as animações em toda a aplicação é útil durante testes end-to-end \(E2E\).
+HELPFUL: Disabling animations application-wide is useful during end-to-end \(E2E\) testing.
 
-## Callbacks de animação {#animation-callbacks}
+## Animation callbacks
 
-A função `trigger()` de animação emite _callbacks_ quando inicia e quando termina.
-O exemplo a seguir apresenta um component que contém um trigger `openClose`.
+The animation `trigger()` function emits _callbacks_ when it starts and when it finishes.
+The following example features a component that contains an `openClose` trigger.
 
 <docs-code header="open-close.ts" path="adev/src/content/examples/animations/src/app/open-close.ts" region="events1"/>
 
-No template HTML, o evento de animação é passado de volta por `$event`, como `@triggerName.start` e `@triggerName.done`, em que `triggerName` é o nome do trigger usado.
-Neste exemplo, o trigger `openClose` aparece da seguinte forma.
+In the HTML template, the animation event is passed back via `$event`, as `@triggerName.start` and `@triggerName.done`, where `triggerName` is the name of the trigger being used.
+In this example, the trigger `openClose` appears as follows.
 
 <docs-code header="open-close.html" path="adev/src/content/examples/animations/src/app/open-close.3.html" region="callbacks"/>
 
-Um uso potencial para os callbacks de animação é cobrir uma chamada de API lenta, como uma consulta a banco de dados.
-Por exemplo, um botão **InProgress** pode ser configurado para ter sua própria animação em loop enquanto a operação do sistema backend termina.
+A potential use for animation callbacks could be to cover for a slow API call, such as a database lookup.
+For example, an **InProgress** button can be set up to have its own looping animation while the backend system operation finishes.
 
-Outra animação pode ser chamada quando a animação atual termina.
-Por exemplo, o botão passa do estado `inProgress` para o estado `closed` quando a chamada de API é concluída.
+Another animation can be called when the current animation finishes.
+For example, the button goes from the `inProgress` state to the `closed` state when the API call is completed.
 
-Uma animação pode fazer o usuário final _perceber_ a operação como mais rápida, mesmo quando não é.
+An animation can influence an end user to _perceive_ the operation as faster, even when it is not.
 
-Os callbacks também podem servir como ferramenta de depuração, por exemplo, em conjunto com `console.warn()`, para acompanhar o progresso da aplicação no console JavaScript do navegador.
-O trecho de código a seguir cria uma saída de log no console para o exemplo original, um botão com os dois estados `open` e `closed`.
+Callbacks can serve as a debugging tool, for example in conjunction with `console.warn()` to view the application's progress in a browser's Developer JavaScript Console.
+The following code snippet creates console log output for the original example, a button with the two states of `open` and `closed`.
 
 <docs-code header="open-close.ts" path="adev/src/content/examples/animations/src/app/open-close.ts" region="events"/>
 
-## Keyframes {#keyframes}
+## Keyframes
 
-Para criar uma animação com múltiplas etapas executadas em sequência, use _keyframes_.
+To create an animation with multiple steps run in sequence, use _keyframes_.
 
-A função `keyframe()` do Angular permite várias mudanças de estilo dentro de um único segmento de tempo.
-Por exemplo, em vez de desaparecer, o botão poderia mudar de cor várias vezes ao longo de um único intervalo de 2 segundos.
+Angular's `keyframe()` function allows several style changes within a single timing segment.
+For example, the button, instead of fading, could change color several times over a single 2-second time span.
 
 <img alt="keyframes" src="assets/images/guide/animations/keyframes-500.png">
 
-O código para essa mudança de cor poderia ser assim.
+The code for this color change might look like this.
 
 <docs-code header="status-slider.ts" path="adev/src/content/examples/animations/src/app/status-slider.ts" region="keyframes"/>
 
-### Offset {#offset}
+### Offset
 
-Os keyframes incluem um `offset` que define o ponto da animação em que cada mudança de estilo acontece.
-Offsets são medidas relativas de zero a um, marcando o início e o fim da animação. Eles devem ser aplicados a cada uma das etapas de keyframe, caso sejam usados em pelo menos uma delas.
+Keyframes include an `offset` that defines the point in the animation where each style change occurs.
+Offsets are relative measures from zero to one, marking the beginning and end of the animation. They should be applied to each of the keyframe steps if used at least once.
 
-Definir offsets para os keyframes é opcional.
-Se você os omitir, offsets igualmente espaçados são atribuídos automaticamente.
-Por exemplo, três keyframes sem offsets predefinidos recebem offsets de 0, 0.5 e 1.
-Especificar um offset de 0.8 para a transição do meio no exemplo anterior poderia ser assim.
+Defining offsets for keyframes is optional.
+If you omit them, evenly spaced offsets are automatically assigned.
+For example, three keyframes without predefined offsets receive offsets of 0, 0.5, and 1.
+Specifying an offset of 0.8 for the middle transition in the preceding example might look like this.
 
 <img alt="keyframes with offset" src="assets/images/guide/animations/keyframes-offset-500.png">
 
-O código com os offsets especificados seria o seguinte.
+The code with offsets specified would be as follows.
 
 <docs-code header="status-slider.ts" path="adev/src/content/examples/animations/src/app/status-slider.ts" region="keyframesWithOffsets"/>
 
-Você pode combinar keyframes com `duration`, `delay` e `easing` dentro de uma única animação.
+You can combine keyframes with `duration`, `delay`, and `easing` within a single animation.
 
-### Keyframes com pulsação {#keyframes-with-a-pulsation}
+### Keyframes with a pulsation
 
-Use keyframes para criar um efeito de pulsação em suas animações, definindo estilos em offsets específicos ao longo da animação.
+Use keyframes to create a pulse effect in your animations by defining styles at specific offsets throughout the animation.
 
-Aqui está um exemplo de uso de keyframes para criar um efeito de pulsação:
+Here's an example of using keyframes to create a pulse effect:
 
-- Os estados originais `open` e `closed`, com as mudanças originais de altura, cor e opacidade, ocorrendo em um intervalo de 1 segundo
-- Uma sequência de keyframes inserida no meio, que faz o botão parecer pulsar de forma irregular ao longo desse mesmo intervalo de 1 segundo
+- The original `open` and `closed` states, with the original changes in height, color, and opacity, occurring over a timeframe of 1 second
+- A keyframes sequence inserted in the middle that causes the button to appear to pulsate irregularly over the course of that same 1 second timeframe
 
 <img alt="keyframes with irregular pulsation" src="assets/images/guide/animations/keyframes-pulsation.png">
 
-O trecho de código para essa animação poderia ser assim.
+The code snippet for this animation might look like this.
 
 <docs-code header="open-close.ts" path="adev/src/content/examples/animations/src/app/open-close.1.ts" region="trigger"/>
 
-### Propriedades animáveis e unidades {#animatable-properties-and-units}
+### Animatable properties and units
 
-As animações do Angular são construídas sobre web animations, então você pode animar qualquer propriedade que o navegador considere animável.
-Isso inclui posições, tamanhos, transformações, cores, bordas e muito mais.
-O W3C mantém uma lista de propriedades animáveis em sua página de [CSS Transitions](https://www.w3.org/TR/css-transitions-1).
+Angular animations are built on top of web animations, so you can animate any property that the browser considers animatable.
+This includes positions, sizes, transforms, colors, borders, and more.
+The W3C maintains a list of animatable properties on its [CSS Transitions](https://www.w3.org/TR/css-transitions-1) page.
 
-Para propriedades com valor numérico, defina uma unidade fornecendo o valor como uma string, entre aspas, com o sufixo apropriado:
+For properties with a numeric value, define a unit by providing the value as a string, in quotes, with the appropriate suffix:
 
 - 50 pixels:
   `'50px'`
 
-- Tamanho de fonte relativo:
+- Relative font size:
   `'3em'`
 
-- Porcentagem:
+- Percentage:
   `'100%'`
 
-Você também pode fornecer o valor como número. Nesses casos, o Angular assume a unidade padrão de pixels, ou `px`.
-Expressar 50 pixels como `50` é o mesmo que escrever `'50px'`.
+You can also provide the value as a number. In such cases Angular assumes a default unit of pixels, or `px`.
+Expressing 50 pixels as `50` is the same as saying `'50px'`.
 
-HELPFUL: A string `"50"` não seria considerada válida\).
+HELPFUL: The string `"50"` would instead not be considered valid\).
 
-### Cálculo automático de propriedades com wildcards {#automatic-property-calculation-with-wildcards}
+### Automatic property calculation with wildcards
 
-Às vezes, o valor de uma propriedade de estilo dimensional não é conhecido até o runtime.
-Por exemplo, elementos frequentemente têm larguras e alturas que dependem do seu conteúdo ou do tamanho da tela.
-Essas propriedades costumam ser difíceis de animar usando CSS.
+Sometimes, the value of a dimensional style property isn't known until runtime.
+For example, elements often have widths and heights that depend on their content or the screen size.
+These properties are often challenging to animate using CSS.
 
-Nesses casos, você pode usar um valor especial de propriedade wildcard `*` em `style()`. O valor dessa propriedade de estilo é calculado em runtime e então inserido na animação.
+In these cases, you can use a special wildcard `*` property value under `style()`. The value of that particular style property is computed at runtime and then plugged into the animation.
 
-O exemplo a seguir tem um trigger chamado `shrinkOut`, usado quando um elemento HTML sai da página.
-A animação pega a altura que o elemento tem antes de sair e anima essa altura até zero.
+The following example has a trigger called `shrinkOut`, used when an HTML element leaves the page.
+The animation takes whatever height the element has before it leaves, and animates from that height to zero.
 
 <docs-code header="hero-list-auto.ts" path="adev/src/content/examples/animations/src/app/hero-list-auto.ts" region="auto-calc"/>
 
-### Resumo de keyframes {#keyframes-summary}
+### Keyframes summary
 
-A função `keyframes()` no Angular permite especificar vários estilos intermediários dentro de uma única transição. Um `offset` opcional pode ser usado para definir o ponto da animação em que cada mudança de estilo deve acontecer.
+The `keyframes()` function in Angular allows you to specify multiple interim styles within a single transition. An optional `offset` can be used to define the point in the animation where each style change should occur.
 
-## Mais sobre animações do Angular {#more-on-angular-animations}
+## More on Angular animations
 
-Você também pode se interessar pelo seguinte:
+You might also be interested in the following:
 
 <docs-pill-row>
-  <docs-pill href="guide/legacy-animations" title="Introdução às animações do Angular"/>
-  <docs-pill href="guide/legacy-animations/complex-sequences" title="Sequências de animação complexas"/>
-  <docs-pill href="guide/legacy-animations/reusable-animations" title="Animações reutilizáveis"/>
-  <docs-pill href="guide/routing/route-transition-animations" title="Animações de transição de rotas"/>
-  <docs-pill href="guide/animations/migration" title="Migrando para animações CSS nativas"/>
+  <docs-pill href="guide/legacy-animations" title="Introduction to Angular animations"/>
+  <docs-pill href="guide/legacy-animations/complex-sequences" title="Complex animation sequences"/>
+  <docs-pill href="guide/legacy-animations/reusable-animations" title="Reusable animations"/>
+  <docs-pill href="guide/routing/route-transition-animations" title="Route transition animations"/>
+  <docs-pill href="guide/animations/migration" title="Migrating to Native CSS Animations"/>
 </docs-pill-row>

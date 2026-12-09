@@ -1,35 +1,34 @@
-<!-- ia-translate: true -->
-<docs-decorative-header title="Instalação" imgSrc="adev/src/assets/images/what_is_angular.svg"> <!-- markdownlint-disable-line -->
+<docs-decorative-header title="Installation" imgSrc="adev/src/assets/images/what_is_angular.svg"> <!-- markdownlint-disable-line -->
 </docs-decorative-header>
 
-Comece a usar o Angular rapidamente com starters online ou localmente, pelo seu terminal.
+Get started with Angular quickly with online starters or locally with your terminal.
 
-## Experimente online {#play-online}
+## Play Online
 
-Se você quer apenas experimentar o Angular no navegador, sem configurar um projeto, pode usar nossa sandbox online:
+If you just want to play around with Angular in your browser without setting up a project, you can use our online sandbox:
 
-<docs-card title="Playground" href="/playground" link="Abrir no Playground" iconImgSrc="adev/src/assets/icons/playground.svg" titleInline>
-A forma mais rápida de experimentar uma aplicação Angular. Não é necessária nenhuma configuração.
+<docs-card title="Playground" href="/playground" link="Open on Playground" iconImgSrc="adev/src/assets/icons/playground.svg" titleInline>
+The fastest way to play with an Angular app. No setup required.
 </docs-card>
 
-## Configure um novo projeto localmente {#set-up-a-new-project-locally}
+## Set up a new project locally
 
-Se você está começando um novo projeto, provavelmente vai querer criar um projeto local para poder usar ferramentas como o Git.
+If you're starting a new project, you'll most likely want to create a local project so that you can use tooling such as Git.
 
-### Pré-requisitos {#prerequisites}
+### Prerequisites
 
-- **Node.js** - [v22.22.3 ou mais recente](/reference/versions)
-- **Editor de texto** - Recomendamos o [Visual Studio Code](https://code.visualstudio.com/)
-- **Terminal** - Necessário para executar comandos do [Angular CLI](/tools/cli)
-- **Ferramenta de desenvolvimento** - Para melhorar seu fluxo de trabalho, recomendamos o [Angular Language Service](/tools/language-service)
+- **Node.js** - [v22.22.3 or newer](/reference/versions)
+- **Text editor** - We recommend [Visual Studio Code](https://code.visualstudio.com/)
+- **Terminal** - Required for running [Angular CLI](/tools/cli) commands
+- **Development Tool** - To improve your development workflow, we recommend the [Angular Language Service](/tools/language-service)
 
-### Instruções {#instructions}
+### Instructions
 
-O guia a seguir vai orientar você na configuração de um projeto Angular local.
+The following guide will walk you through setting up a local Angular project.
 
-#### Instale o Angular CLI {#install-angular-cli}
+#### Install Angular CLI
 
-Abra um terminal (se você estiver usando o [Visual Studio Code](https://code.visualstudio.com/), pode abrir um [terminal integrado](https://code.visualstudio.com/docs/editor/integrated-terminal)) e execute o seguinte comando:
+Open a terminal (if you're using [Visual Studio Code](https://code.visualstudio.com/), you can open an [integrated terminal](https://code.visualstudio.com/docs/editor/integrated-terminal)) and run the following command:
 
 <docs-code-multifile>
   <docs-code
@@ -58,44 +57,75 @@ Abra um terminal (se você estiver usando o [Visual Studio Code](https://code.vi
     </docs-code>
 </docs-code-multifile>
 
-Se você tiver problemas para executar este comando no Windows ou no Unix, consulte a [documentação do CLI](/tools/cli/setup-local#install-the-angular-cli) para mais informações.
+If you are having issues running this command in Windows or Unix, check out the [CLI docs](/tools/cli/setup-local#install-the-angular-cli) for more info.
 
-#### Crie um novo projeto {#create-a-new-project}
+#### Create a new project
 
-No seu terminal, execute o comando do CLI [`ng new`](cli/new) com o nome desejado para o projeto. Nos exemplos a seguir, usaremos o nome de exemplo `my-first-angular-app`.
+In your terminal, run the CLI command [`ng new`](cli/new) with the desired project name. In the following examples, we'll be using the example project name of `my-first-angular-app`.
 
 ```shell
 ng new <project-name>
 ```
 
-Você verá algumas opções de configuração para o seu projeto. Use as teclas de seta e Enter para navegar e selecionar as opções que desejar.
+If you prefer not to install the Angular CLI globally, you can skip the previous step and create the project with your package manager instead. This runs `ng new` for you and supports all of its options:
 
-Se você não tiver preferências, basta pressionar Enter para aceitar as opções padrão e continuar com a configuração.
+<docs-code-multifile>
+  <docs-code
+    header="npm"
+    language="shell"
+    >
+    npm init @angular@latest <project-name>
+    </docs-code>
+  <docs-code
+    header="pnpm"
+    language="shell"
+    >
+    pnpm create @angular <project-name>
+    </docs-code>
+  <docs-code
+    header="yarn"
+    language="shell"
+    >
+    yarn create @angular <project-name>
+    </docs-code>
+  <docs-code
+    header="bun"
+    language="shell"
+    >
+    bun create @angular <project-name>
+    </docs-code>
+</docs-code-multifile>
 
-Depois que você selecionar as opções de configuração e o CLI concluir a configuração, você deverá ver a seguinte mensagem:
+The Angular CLI is installed as a local dependency of the new project, so you can still run its commands from the project directory through your package manager, for example `npx ng generate component`.
+
+You will be presented with some configuration options for your project. Use the arrow and enter keys to navigate and select which options you desire.
+
+If you don't have any preferences, just hit the enter key to take the default options and continue with the setup.
+
+After you select the configuration options and the CLI runs through the setup, you should see the following message:
 
 ```text
 ✔ Packages installed successfully.
     Successfully initialized git.
 ```
 
-Neste ponto, você está pronto para executar o seu projeto localmente!
+At this point, you're now ready to run your project locally!
 
-#### Executando seu novo projeto localmente {#running-your-new-project-locally}
+#### Running your new project locally
 
-No seu terminal, mude para o seu novo projeto Angular.
+In your terminal, switch to your new Angular project.
 
 ```shell
 cd my-first-angular-app
 ```
 
-Todas as dependências devem estar instaladas neste ponto (o que você pode verificar conferindo se existe uma pasta `node_modules` no projeto), então você pode iniciar o projeto executando o comando:
+All of your dependencies should be installed at this point (which you can verify by checking for the existence of a `node_modules` folder in your project), so you can start your project by running the command:
 
 ```shell
 npm start
 ```
 
-Se tudo der certo, você deverá ver uma mensagem de confirmação semelhante no seu terminal:
+If everything is successful, you should see a similar confirmation message in your terminal:
 
 ```text
 Watch mode enabled. Watching for file changes...
@@ -104,12 +134,12 @@ NOTE: Raw file sizes do not reflect development server per-request transformatio
   ➜  press h + enter to show help
 ```
 
-Agora você pode acessar o endereço em `Local` (por exemplo, `http://localhost:4200`) para ver sua aplicação. Bons códigos! 🎉
+And now you can visit the path in `Local` (e.g., `http://localhost:4200`) to see your application. Happy coding! 🎉
 
-### Usando IA para desenvolvimento {#using-ai-for-development}
+### Using AI for Development
 
-Para começar a construir no seu IDE preferido com suporte a IA, [confira as regras de prompt e as boas práticas do Angular](/ai/develop-with-ai).
+To get started with building in your preferred AI powered IDE, [check out Angular prompt rules and best practices](/ai/develop-with-ai).
 
-## Próximos passos {#next-steps}
+## Next steps
 
-Agora que você criou seu projeto Angular, pode aprender mais sobre o Angular no nosso [guia Essentials](/essentials) ou escolher um tópico nos nossos guias detalhados!
+Now that you've created your Angular project, you can learn more about Angular in our [Essentials guide](/essentials) or choose a topic in our in-depth guides!
