@@ -1,108 +1,110 @@
-# Angular CLI builders
+<!-- ia-translate: true -->
 
-A number of Angular CLI commands run a complex process on your code, such as building, testing, or serving your application.
-The commands use an internal tool called Architect to run _CLI builders_, which invoke another tool (bundler, test runner, server) to accomplish the desired task.
-Custom builders can perform an entirely new task, or to change which third-party tool is used by an existing command.
+# Builders do Angular CLI
 
-This document explains how CLI builders integrate with the workspace configuration file, and shows how you can create your own builder.
+Vários comandos do Angular CLI executam um processo complexo no seu código, como construir, testar ou servir sua aplicação.
+Os comandos usam uma ferramenta interna chamada Architect para executar _builders do CLI_, que invocam outra ferramenta (bundler, test runner, servidor) para realizar a tarefa desejada.
+Builders customizados podem executar uma tarefa inteiramente nova ou alterar qual ferramenta de terceiros é usada por um comando existente.
 
-HELPFUL: Find the code from the examples used here in this [GitHub repository](https://github.com/mgechev/cli-builders-demo).
+Este documento explica como os builders do CLI se integram ao arquivo de configuração do workspace e mostra como você pode criar seu próprio builder.
 
-## CLI builders
+HELPFUL: Encontre o código dos exemplos usados aqui neste [repositório GitHub](https://github.com/mgechev/cli-builders-demo).
 
-The internal Architect tool delegates work to handler functions called _builders_.
-A builder handler function receives two arguments:
+## Builders do CLI {#cli-builders}
 
-| Argument  | Type             |
+A ferramenta interna Architect delega o trabalho para funções manipuladoras chamadas _builders_.
+Uma função manipuladora de builder recebe dois argumentos:
+
+| Argumento | Tipo             |
 | :-------- | :--------------- |
 | `options` | `JSONObject`     |
 | `context` | `BuilderContext` |
 
-The separation of concerns here is the same as with [schematics](tools/cli/schematics-authoring), which are used for other CLI commands that touch your code (such as `ng generate`).
+A separação de responsabilidades aqui é a mesma dos [schematics](tools/cli/schematics-authoring), que são usados por outros comandos do CLI que tocam no seu código (como `ng generate`).
 
-- The `options` object is provided by the CLI user's options and configuration, while the `context` object is provided by the CLI Builder API automatically.
-- In addition to the contextual information, the `context` object also provides access to a scheduling method, `context.scheduleTarget()`.
-  The scheduler executes the builder handler function with a given target configuration.
+- O objeto `options` é fornecido pelas opções e configuração do usuário do CLI, enquanto o objeto `context` é fornecido automaticamente pela API de Builder do CLI.
+- Além das informações contextuais, o objeto `context` também fornece acesso a um método de agendamento, `context.scheduleTarget()`.
+  O scheduler executa a função manipuladora do builder com uma determinada configuração de target.
 
-The builder handler function can be synchronous (return a value), asynchronous (return a `Promise`), or watch and return multiple values (return an `Observable`).
-The return values must always be of type `BuilderOutput`.
-This object contains a Boolean `success` field and an optional `error` field that can contain an error message.
+A função manipuladora do builder pode ser síncrona (retornar um valor), assíncrona (retornar uma `Promise`) ou observar e retornar múltiplos valores (retornar um `Observable`).
+Os valores de retorno devem sempre ser do tipo `BuilderOutput`.
+Este objeto contém um campo booleano `success` e um campo opcional `error`, que pode conter uma mensagem de erro.
 
-Angular provides some builders that are used by the CLI for commands such as `ng build` and `ng test`.
-Default target configurations for these and other built-in CLI builders can be found and configured in the "architect" section of the [workspace configuration file](reference/configs/workspace-config), `angular.json`.
-Also, extend and customize Angular by creating your own builders, which you can run directly using the [`ng run` CLI command](cli/run).
+O Angular fornece alguns builders que são usados pelo CLI em comandos como `ng build` e `ng test`.
+As configurações de target padrão para estes e outros builders integrados do CLI podem ser encontradas e configuradas na seção "architect" do [arquivo de configuração do workspace](reference/configs/workspace-config), `angular.json`.
+Além disso, você pode estender e personalizar o Angular criando seus próprios builders, que podem ser executados diretamente usando o [comando `ng run` do CLI](cli/run).
 
-### Builder project structure
+### Estrutura de projeto do builder {#builder-project-structure}
 
-A builder resides in a "project" folder that is similar in structure to an Angular workspace, with global configuration files at the top level, and more specific configuration in a source folder with the code files that define the behavior.
-For example, your `my-builder` folder could contain the following files.
+Um builder reside em uma pasta de "projeto" semelhante em estrutura a um workspace Angular, com arquivos de configuração global no nível superior e configuração mais específica em uma pasta de código-fonte, com os arquivos que definem o comportamento.
+Por exemplo, sua pasta `my-builder` pode conter os seguintes arquivos.
 
-| Files                    | Purpose                                                                                                   |
-| :----------------------- | :-------------------------------------------------------------------------------------------------------- |
-| `src/my-builder.ts`      | Main source file for the builder definition.                                                              |
-| `src/my-builder.spec.ts` | Source file for tests.                                                                                    |
-| `src/schema.json`        | Definition of builder input options.                                                                      |
-| `builders.json`          | Builders definition.                                                                                      |
-| `package.json`           | Dependencies. See [https://docs.npmjs.com/files/package.json](https://docs.npmjs.com/files/package.json). |
-| `tsconfig.json`          | [TypeScript configuration](https://www.typescriptlang.org/docs/handbook/tsconfig-json.html).              |
+| Arquivos                 | Propósito                                                                                                   |
+| :----------------------- | :---------------------------------------------------------------------------------------------------------- |
+| `src/my-builder.ts`      | Arquivo de código-fonte principal da definição do builder.                                                  |
+| `src/my-builder.spec.ts` | Arquivo de código-fonte para testes.                                                                        |
+| `src/schema.json`        | Definição das opções de entrada do builder.                                                                 |
+| `builders.json`          | Definição dos builders.                                                                                     |
+| `package.json`           | Dependências. Veja [https://docs.npmjs.com/files/package.json](https://docs.npmjs.com/files/package.json). |
+| `tsconfig.json`          | [Configuração do TypeScript](https://www.typescriptlang.org/docs/handbook/tsconfig-json.html).              |
 
-Builders can be published to `npm`, see [Publishing your Library](tools/libraries/creating-libraries).
+Builders podem ser publicados no `npm`, veja [Publicando sua Biblioteca](tools/libraries/creating-libraries).
 
-## Creating a builder
+## Criando um builder {#creating-a-builder}
 
-As an example, create a builder that copies a file to a new location.
-To create a builder, use the `createBuilder()` CLI Builder function, and return a `Promise<BuilderOutput>` object.
+Como exemplo, crie um builder que copia um arquivo para um novo local.
+Para criar um builder, use a função `createBuilder()` da API do CLI Builder e retorne um objeto `Promise<BuilderOutput>`.
 
-<docs-code header="src/my-builder.ts (builder skeleton)" path="adev/src/content/examples/cli-builder/src/my-builder.ts" region="builder-skeleton"/>
+<docs-code header="src/my-builder.ts (esqueleto do builder)" path="adev/src/content/examples/cli-builder/src/my-builder.ts" region="builder-skeleton"/>
 
-Now let's add some logic to it.
-The following code retrieves the source and destination file paths from user options and copies the file from the source to the destination \(using the [Promise version of the built-in Node.js `copyFile()` function](https://nodejs.org/api/fs.html#fs_fspromises_copyfile_src_dest_mode)\).
-If the copy operation fails, it returns an error with a message about the underlying problem.
+Agora vamos adicionar alguma lógica a ele.
+O código a seguir recupera os caminhos do arquivo de origem e de destino a partir das opções do usuário e copia o arquivo da origem para o destino \(usando a [versão Promise da função integrada `copyFile()` do Node.js](https://nodejs.org/api/fs.html#fs_fspromises_copyfile_src_dest_mode)\).
+Se a operação de cópia falhar, ela retorna um erro com uma mensagem sobre o problema subjacente.
 
 <docs-code header="src/my-builder.ts (builder)" path="adev/src/content/examples/cli-builder/src/my-builder.ts" region="builder"/>
 
-### Handling output
+### Manipulando a saída {#handling-output}
 
-By default, `copyFile()` does not print anything to the process standard output or error.
-If an error occurs, it might be difficult to understand exactly what the builder was trying to do when the problem occurred.
-Add some additional context by logging additional information using the `Logger` API.
-This also lets the builder itself be executed in a separate process, even if the standard output and error are deactivated.
+Por padrão, `copyFile()` não imprime nada na saída padrão ou na saída de erro do processo.
+Se ocorrer um erro, pode ser difícil entender exatamente o que o builder estava tentando fazer quando o problema aconteceu.
+Adicione contexto registrando informações extras usando a API `Logger`.
+Isso também permite que o próprio builder seja executado em um processo separado, mesmo se a saída padrão e a saída de erro estiverem desativadas.
 
-You can retrieve a `Logger` instance from the context.
+Você pode obter uma instância de `Logger` a partir do contexto.
 
-<docs-code header="src/my-builder.ts (handling output)" path="adev/src/content/examples/cli-builder/src/my-builder.ts" region="handling-output"/>
+<docs-code header="src/my-builder.ts (manipulando a saída)" path="adev/src/content/examples/cli-builder/src/my-builder.ts" region="handling-output"/>
 
-### Progress and status reporting
+### Relatório de progresso e status {#progress-and-status-reporting}
 
-The CLI Builder API includes progress and status reporting tools, which can provide hints for certain functions and interfaces.
+A API do CLI Builder inclui ferramentas de relatório de progresso e status, que podem fornecer dicas para certas funções e interfaces.
 
-To report progress, use the `context.reportProgress()` method, which takes a current value, optional total, and status string as arguments.
-The total can be any number. For example, if you know how many files you have to process, the total could be the number of files, and current should be the number processed so far.
-The status string is unmodified unless you pass in a new string value.
+Para relatar progresso, use o método `context.reportProgress()`, que recebe como argumentos um valor atual, um total opcional e uma string de status.
+O total pode ser qualquer número. Por exemplo, se você sabe quantos arquivos precisa processar, o total pode ser o número de arquivos, e o valor atual deve ser o número processado até o momento.
+A string de status não é modificada, a menos que você passe um novo valor de string.
 
-In our example, the copy operation either finishes or is still executing, so there's no need for a progress report, but you can report status so that a parent builder that called our builder would know what's going on.
-Use the `context.reportStatus()` method to generate a status string of any length.
+No nosso exemplo, a operação de cópia ou termina ou ainda está em execução, então não há necessidade de relatório de progresso. Mesmo assim, você pode relatar o status para que um builder pai que chamou o nosso saiba o que está acontecendo.
+Use o método `context.reportStatus()` para gerar uma string de status de qualquer comprimento.
 
-HELPFUL: There's no guarantee that a long string will be shown entirely; it could be cut to fit the UI that displays it.
+HELPFUL: Não há garantia de que uma string longa será mostrada por inteiro; ela pode ser cortada para caber na interface que a exibe.
 
-Pass an empty string to remove the status.
+Passe uma string vazia para remover o status.
 
-<docs-code header="src/my-builder.ts (progress reporting)" path="adev/src/content/examples/cli-builder/src/my-builder.ts" region="progress-reporting"/>
+<docs-code header="src/my-builder.ts (relatório de progresso)" path="adev/src/content/examples/cli-builder/src/my-builder.ts" region="progress-reporting"/>
 
-## Builder input
+## Entrada do builder {#builder-input}
 
-You can invoke a builder indirectly through a CLI command such as `ng build`, or directly with the Angular CLI `ng run` command.
-In either case, you must provide required inputs, but can let other inputs default to values that are pre-configured for a specific _target_, specified by a [configuration](tools/cli/environments), or set on the command line.
+Você pode invocar um builder indiretamente por meio de um comando do CLI, como `ng build`, ou diretamente com o comando `ng run` do Angular CLI.
+Em qualquer caso, você deve fornecer as entradas obrigatórias, mas pode deixar outras entradas assumirem valores padrão pré-configurados para um _target_ específico, definido por uma [configuração](tools/cli/environments), ou definidos na linha de comando.
 
-### Input validation
+### Validação de entrada {#input-validation}
 
-You define builder inputs in a JSON schema associated with that builder.
-Similar to schematics, the Architect tool collects the resolved input values into an `options` object, and validates their types against the schema before passing them to the builder function.
+Você define as entradas do builder em um JSON schema associado a esse builder.
+Assim como nos schematics, a ferramenta Architect coleta os valores de entrada resolvidos em um objeto `options` e valida seus tipos contra o schema antes de passá-los para a função do builder.
 
-For our example builder, `options` should be a `JsonObject` with two keys:
-a `source` and a `destination`, each of which are a string.
+Para o nosso builder de exemplo, `options` deve ser um `JsonObject` com duas chaves,
+`source` e `destination`, sendo ambas strings.
 
-You can provide the following schema for type validation of these values.
+Você pode fornecer o seguinte schema para a validação de tipo desses valores.
 
 ```json {header: "schema.json"}
 {
@@ -119,14 +121,14 @@ You can provide the following schema for type validation of these values.
 }
 ```
 
-HELPFUL: The `$schema` value is an identifier, not a link, and the Angular CLI only recognizes it with `http`. Using `https` makes the builder fail with an error when the schema is loaded.
+HELPFUL: O valor de `$schema` é um identificador, não um link, e o Angular CLI só o reconhece com `http`. Usar `https` faz o builder falhar com um erro quando o schema é carregado.
 
-HELPFUL: This is a minimal example, but the use of a schema for validation can be very powerful.
-For more information, see the [JSON schemas website](https://json-schema.org).
+HELPFUL: Este é um exemplo mínimo, mas o uso de um schema para validação pode ser muito poderoso.
+Para mais informações, veja o [site JSON Schema](https://json-schema.org).
 
-To link our builder implementation with its schema and name, you need to create a _builder definition_ file, which you can point to in `package.json`.
+Para vincular a implementação do builder ao seu schema e ao seu nome, você precisa criar um arquivo de _definição do builder_, que pode ser apontado no `package.json`.
 
-Create a file named `builders.json` that looks like this:
+Crie um arquivo chamado `builders.json` com este conteúdo:
 
 ```json {header: "builders.json"}
 {
@@ -140,7 +142,7 @@ Create a file named `builders.json` that looks like this:
 }
 ```
 
-In the `package.json` file, add a `builders` key that tells the Architect tool where to find our builder definition file.
+No arquivo `package.json`, adicione uma chave `builders` que indica à ferramenta Architect onde encontrar o arquivo de definição do builder.
 
 ```json {header: "package.json"}
 {
@@ -154,23 +156,23 @@ In the `package.json` file, add a `builders` key that tells the Architect tool w
 }
 ```
 
-The official name of our builder is now `@example/copy-file:copy`.
-The first part of this is the package name and the second part is the builder name as specified in the `builders.json` file.
+O nome oficial do nosso builder agora é `@example/copy-file:copy`.
+A primeira parte é o nome do pacote, e a segunda parte é o nome do builder conforme especificado no arquivo `builders.json`.
 
-These values are accessed on `options.source` and `options.destination`.
+Esses valores são acessados em `options.source` e `options.destination`.
 
-<docs-code header="src/my-builder.ts (report status)" path="adev/src/content/examples/cli-builder/src/my-builder.ts" region="report-status"/>
+<docs-code header="src/my-builder.ts (reportar status)" path="adev/src/content/examples/cli-builder/src/my-builder.ts" region="report-status"/>
 
-### Target configuration
+### Configuração de target {#target-configuration}
 
-A builder must have a defined target that associates it with a specific input configuration and project.
+Um builder deve ter um target definido que o associe a uma configuração de entrada específica e a um projeto.
 
-Targets are defined in the `angular.json` [CLI configuration file](reference/configs/workspace-config).
-A target specifies the builder to use, its default options configuration, and named alternative configurations.
-Architect in the Angular CLI uses the target definition to resolve input options for a given run.
+Os targets são definidos no arquivo de configuração do CLI [`angular.json`](reference/configs/workspace-config).
+Um target especifica o builder a ser usado, sua configuração padrão de opções e configurações alternativas nomeadas.
+O Architect no Angular CLI usa a definição do target para resolver os valores de entrada de uma determinada execução.
 
-The `angular.json` file has a section for each project, and the "architect" section of each project configures targets for builders used by CLI commands such as 'build', 'test', and 'serve'.
-By default, for example, the `ng build` command runs the builder `@angular/build:application` to perform the build task, and passes in default option values as specified for the `build` target in `angular.json`.
+O arquivo `angular.json` tem uma seção para cada projeto, e a seção "architect" de cada projeto configura os targets para os builders usados por comandos do CLI, como 'build', 'test' e 'serve'.
+Por padrão, por exemplo, o comando `ng build` executa o builder `@angular/build:application` para realizar a tarefa de build e passa os valores de opção padrão especificados para o target `build` em `angular.json`.
 
 ```json {header: "angular.json"}
 {
@@ -204,13 +206,13 @@ By default, for example, the `ng build` command runs the builder `@angular/build
 }
 ```
 
-The command passes the builder the set of default options specified in the "options" section.
-If you pass the `--configuration=production` flag, it uses the override values specified in the `production` configuration.
-Specify further option overrides individually on the command line.
+O comando passa ao builder o conjunto de opções padrão especificado na seção "options".
+Se você passar a flag `--configuration=production`, ele usa os valores de substituição especificados na configuração `production`.
+Especifique substituições de opções adicionais individualmente na linha de comando.
 
-#### Target strings
+#### Strings de target {#target-strings}
 
-The generic `ng run` CLI command takes as its first argument a target string of the following form.
+O comando genérico `ng run` do CLI recebe como primeiro argumento uma string de target no seguinte formato.
 
 ```shell
 
@@ -218,19 +220,19 @@ project:target[:configuration]
 
 ```
 
-|               | Details                                                                                                               |
-| :------------ | :-------------------------------------------------------------------------------------------------------------------- |
-| project       | The name of the Angular CLI project that the target is associated with.                                               |
-| target        | A named builder configuration from the `architect` section of the `angular.json` file.                                |
-| configuration | (optional) The name of a specific configuration override for the given target, as defined in the `angular.json` file. |
+|               | Detalhes                                                                                                                                 |
+| :------------ | :--------------------------------------------------------------------------------------------------------------------------------------- |
+| project       | O nome do projeto do Angular CLI ao qual o target está associado.                                                                        |
+| target        | Uma configuração de builder nomeada da seção `architect` do arquivo `angular.json`.                                                      |
+| configuration | (opcional) O nome de uma substituição de configuração específica para o target dado, conforme definido no arquivo `angular.json`.        |
 
-If your builder calls another builder, it might need to read a passed target string.
-Parse this string into an object by using the `targetFromTargetString()` utility function from `@angular-devkit/architect`.
+Se o seu builder chamar outro builder, ele pode precisar ler uma string de target passada.
+Analise essa string em um objeto usando a função utilitária `targetFromTargetString()` de `@angular-devkit/architect`.
 
-## Building the builder
+## Compilando o builder {#building-the-builder}
 
-The `implementation` in `builders.json` points to `./dist/my-builder.js`, so the TypeScript source has to be compiled to JavaScript before the builder can run.
-Install `typescript` and `@types/node` as development dependencies of the builder.
+O `implementation` em `builders.json` aponta para `./dist/my-builder.js`, então o código-fonte TypeScript precisa ser compilado para JavaScript antes de o builder poder rodar.
+Instale `typescript` e `@types/node` como dependências de desenvolvimento do builder.
 
 ```shell
 
@@ -238,7 +240,7 @@ npm install --save-dev typescript @types/node
 
 ```
 
-Then add a `tsconfig.json` that writes the output to `dist`, and that leaves out the test files.
+Depois, adicione um `tsconfig.json` que grave a saída em `dist` e deixe de fora os arquivos de teste.
 
 ```json {header: "tsconfig.json"}
 {
@@ -257,7 +259,7 @@ Then add a `tsconfig.json` that writes the output to `dist`, and that leaves out
 }
 ```
 
-Then compile the builder from its folder.
+Depois, compile o builder a partir da pasta dele.
 
 ```shell
 
@@ -265,35 +267,35 @@ npx tsc
 
 ```
 
-Compile the builder again after every change.
-If `dist/my-builder.js` doesn't exist, `ng run` fails with a `Cannot find module` error.
+Compile o builder de novo depois de cada alteração.
+Se `dist/my-builder.js` não existir, `ng run` falha com um erro `Cannot find module`.
 
-## Schedule and run
+## Agendar e executar {#schedule-and-run}
 
-Architect runs builders asynchronously.
-To invoke a builder, you schedule a task to be run when all configuration resolution is complete.
+O Architect executa os builders de forma assíncrona.
+Para invocar um builder, você agenda uma tarefa para ser executada quando toda a resolução de configuração estiver concluída.
 
-The builder function is not executed until the scheduler returns a `BuilderRun` control object.
-The CLI typically schedules tasks by calling the `context.scheduleTarget()` function, and then resolves input options using the target definition in the `angular.json` file.
+A função do builder não é executada até que o scheduler retorne um objeto de controle `BuilderRun`.
+O CLI normalmente agenda tarefas chamando a função `context.scheduleTarget()` e então resolve as opções de entrada usando a definição do target no arquivo `angular.json`.
 
-Architect resolves input options for a given target by taking the default options object, then overwriting values from the configuration, then further overwriting values from the overrides object passed to `context.scheduleTarget()`.
-For the Angular CLI, the overrides object is built from command line arguments.
+O Architect resolve as opções de entrada para um determinado target pegando o objeto de opções padrão, sobrescrevendo em seguida os valores da configuração e, por fim, sobrescrevendo os valores do objeto de substituições passado para `context.scheduleTarget()`.
+Para o Angular CLI, o objeto de substituições é construído a partir dos argumentos de linha de comando.
 
-Architect validates the resulting options values against the schema of the builder.
-If inputs are valid, Architect creates the context and executes the builder.
+O Architect valida os valores de opções resultantes contra o schema do builder.
+Se as entradas forem válidas, o Architect cria o contexto e executa o builder.
 
-For more information see [Workspace Configuration](reference/configs/workspace-config).
+Para mais informações, veja [Configuração do Workspace](reference/configs/workspace-config).
 
-HELPFUL: You can also invoke a builder directly from another builder or test by calling `context.scheduleBuilder()`.
-You pass an `options` object directly to the method, and those option values are validated against the schema of the builder without further adjustment.
+HELPFUL: Você também pode invocar um builder diretamente de outro builder ou de um teste chamando `context.scheduleBuilder()`.
+Você passa um objeto `options` diretamente para o método, e esses valores de opção são validados contra o schema do builder sem nenhum ajuste adicional.
 
-Only the `context.scheduleTarget()` method resolves the configuration and overrides through the `angular.json` file.
+Somente o método `context.scheduleTarget()` resolve a configuração e as substituições por meio do arquivo `angular.json`.
 
-### Default architect configuration
+### Configuração padrão do Architect {#default-architect-configuration}
 
-Let's create a simple `angular.json` file that puts target configurations into context.
+Vamos criar um arquivo `angular.json` simples que coloca as configurações de target em contexto.
 
-You can publish the builder to npm (see [Publishing your Library](tools/libraries/creating-libraries#publishing-your-library)), and install it using the following command:
+Você pode publicar o builder no npm (veja [Publicando sua Biblioteca](tools/libraries/creating-libraries#publishing-your-library)) e instalá-lo usando o seguinte comando:
 
 ```shell
 
@@ -301,9 +303,9 @@ npm install @example/copy-file
 
 ```
 
-To try the builder without publishing it, see [Using an unpublished builder](#using-an-unpublished-builder).
+Para testar o builder sem publicá-lo, veja [Usando um builder não publicado](#using-an-unpublished-builder).
 
-If you create a new project with `ng new builder-test`, the generated `angular.json` file looks something like this, with only default builder configurations.
+Se você criar um novo projeto com `ng new builder-test`, o arquivo `angular.json` gerado terá aproximadamente esta aparência, apenas com as configurações padrão dos builders.
 
 ```json {header: "angular.json"}
 {
@@ -331,16 +333,16 @@ If you create a new project with `ng new builder-test`, the generated `angular.j
 }
 ```
 
-### Adding a target
+### Adicionando um target {#adding-a-target}
 
-Add a new target that will run our builder to copy a file.
-This target tells the builder to copy the `package.json` file.
+Adicione um novo target que executará nosso builder para copiar um arquivo.
+Este target diz ao builder para copiar o arquivo `package.json`.
 
-- We will add a new target section to the `architect` object for our project
-- The target named `copy-package` uses our builder, `@example/copy-file:copy`. If the builder isn't published to npm, see [Using an unpublished builder](#using-an-unpublished-builder).
-- The options object provides default values for the two inputs that you defined.
-  - `source` - The existing file you are copying.
-  - `destination` - The path you want to copy to.
+- Vamos adicionar uma nova seção de target ao objeto `architect` do nosso projeto.
+- O target chamado `copy-package` usa nosso builder, `@example/copy-file:copy`. Se o builder não estiver publicado no npm, veja [Usando um builder não publicado](#using-an-unpublished-builder).
+- O objeto `options` fornece valores padrão para as duas entradas que você definiu.
+  - `source` - O arquivo existente que você está copiando.
+  - `destination` - O caminho para o qual você quer copiar.
 
 ```json {header: "angular.json"}
 {
@@ -354,16 +356,16 @@ This target tells the builder to copy the `package.json` file.
             "destination": "package-copy.json"
           }
         }
-        // Existing targets...
+        // Targets existentes...
       }
     }
   }
 }
 ```
 
-### Running the builder
+### Executando o builder {#running-the-builder}
 
-To run our builder with the new target's default configuration, use the following CLI command.
+Para executar nosso builder com a configuração padrão do novo target, use o seguinte comando do CLI.
 
 ```shell
 
@@ -371,10 +373,10 @@ ng run builder-test:copy-package
 
 ```
 
-This copies the `package.json` file to `package-copy.json`.
+Isso copia o arquivo `package.json` para `package-copy.json`.
 
-Use command-line arguments to override the configured defaults.
-For example, to run with a different `destination` value, use the following CLI command.
+Use argumentos de linha de comando para substituir os padrões configurados.
+Por exemplo, para executar com um valor de `destination` diferente, use o seguinte comando do CLI.
 
 ```shell
 
@@ -382,18 +384,18 @@ ng run builder-test:copy-package --destination=package-other.json
 
 ```
 
-This copies the file to `package-other.json` instead of `package-copy.json`.
-Because you did not override the _source_ option, it will still copy from the default `package.json` file.
+Isso copia o arquivo para `package-other.json` em vez de `package-copy.json`.
+Como você não substituiu a opção _source_, ela ainda copiará do arquivo padrão `package.json`.
 
-### Using an unpublished builder
+### Usando um builder não publicado {#using-an-unpublished-builder}
 
-You don't have to publish a builder to try it.
-After [compiling it](#building-the-builder), you can use it from a local folder in one of the following ways.
+Você não precisa publicar um builder para experimentá-lo.
+Depois de [compilá-lo](#building-the-builder), você pode usá-lo a partir de uma pasta local de uma das seguintes formas.
 
-#### Reference the folder of the builder
+#### Referencie a pasta do builder {#reference-the-folder-of-the-builder}
 
-Use a relative path (starting with `./` or `../`) from the workspace root to the folder that contains the builder's `package.json`, in place of the package name.
-For a builder in the `my-builder` folder, the target looks like this.
+Use um caminho relativo (começando com `./` ou `../`) a partir da raiz do workspace até a pasta que contém o `package.json` do builder, no lugar do nome do pacote.
+Para um builder na pasta `my-builder`, o target fica assim.
 
 ```json {header: "angular.json"}
 {
@@ -413,9 +415,9 @@ For a builder in the `my-builder` folder, the target looks like this.
 }
 ```
 
-#### Install the builder from its folder
+#### Instale o builder a partir da pasta {#install-the-builder-from-its-folder}
 
-Install it with `npm`, and refer to it by its package name as if it were published.
+Instale com `npm` e referencie-o pelo nome do pacote, como se ele tivesse sido publicado.
 
 ```shell
 
@@ -423,52 +425,52 @@ npm install --save-dev ./my-builder
 
 ```
 
-The target then uses `"builder": "@example/copy-file:copy"`, as shown in [Adding a target](#adding-a-target).
+O target então usa `"builder": "@example/copy-file:copy"`, como mostrado em [Adicionando um target](#adding-a-target).
 
-In both cases, run the builder with `ng run builder-test:copy-package`.
+Nos dois casos, execute o builder com `ng run builder-test:copy-package`.
 
-## Testing a builder
+## Testando um builder {#testing-a-builder}
 
-Use integration testing for your builder, so that you can use the Architect scheduler to create a context, as in this [example](https://github.com/mgechev/cli-builders-demo).
-In the builder source directory, create a new test file `my-builder.spec.ts`. The test creates new instances of `JsonSchemaRegistry` (for schema validation), `TestingArchitectHost` (an in-memory implementation of `ArchitectHost`), and `Architect`.
+Use testes de integração para o seu builder, para que você possa usar o scheduler do Architect para criar um contexto, como neste [exemplo](https://github.com/mgechev/cli-builders-demo).
+No diretório de código-fonte do builder, crie um novo arquivo de teste `my-builder.spec.ts`. O teste cria novas instâncias de `JsonSchemaRegistry` (para validação de schema), `TestingArchitectHost` (uma implementação em memória de `ArchitectHost`) e `Architect`.
 
-Here's an example of a test that runs the copy file builder.
-The test uses the builder to copy the `package.json` file and validates that the copied file's contents are the same as the source.
+Aqui está um exemplo de teste que executa o builder de cópia de arquivo.
+O teste usa o builder para copiar o arquivo `package.json` e valida que o conteúdo do arquivo copiado é igual ao da origem.
 
 <docs-code header="src/my-builder.spec.ts" path="adev/src/content/examples/cli-builder/src/my-builder.spec.ts"/>
 
-HELPFUL: When running this test in your repo, you need the [`ts-node`](https://github.com/TypeStrong/ts-node) package.
-You can avoid this by renaming `my-builder.spec.ts` to `my-builder.spec.js`.
+HELPFUL: Ao executar este teste no seu repositório, você precisa do pacote [`ts-node`](https://github.com/TypeStrong/ts-node).
+Você pode evitar isso renomeando `my-builder.spec.ts` para `my-builder.spec.js`.
 
-### Watch mode
+### Modo watch {#watch-mode}
 
-Most builders to run once and return. However, this behavior is not entirely compatible with a builder that watches for changes (like a devserver, for example).
-Architect can support watch mode, but there are some things to look out for.
+A maioria dos builders executa uma vez e retorna. No entanto, esse comportamento não é totalmente compatível com um builder que observa mudanças (como um devserver, por exemplo).
+O Architect pode suportar o modo watch, mas há alguns pontos a observar.
 
-- To be used with watch mode, a builder handler function should return an `Observable`.
-  Architect subscribes to the `Observable` until it completes and might reuse it if the builder is scheduled again with the same arguments.
+- Para ser usada no modo watch, uma função manipuladora de builder deve retornar um `Observable`.
+  O Architect se inscreve no `Observable` até que ele seja concluído e pode reutilizá-lo se o builder for agendado novamente com os mesmos argumentos.
 
-- The builder should always emit a `BuilderOutput` object after each execution.
-  Once it's been executed, it can enter a watch mode, to be triggered by an external event.
-  If an event triggers it to restart, the builder should execute the `context.reportRunning()` function to tell Architect that it is running again.
-  This prevents Architect from stopping the builder if another run is scheduled.
+- O builder deve sempre emitir um objeto `BuilderOutput` após cada execução.
+  Depois de executado, ele pode entrar em modo watch, para ser acionado por um evento externo.
+  Se um evento o acionar para reiniciar, o builder deve executar a função `context.reportRunning()` para informar ao Architect que está executando novamente.
+  Isso impede que o Architect pare o builder se outra execução for agendada.
 
-When your builder calls `BuilderRun.stop()` to exit watch mode, Architect unsubscribes from the builder's `Observable` and calls the builder's teardown logic to clean up.
-This behavior also allows for long-running builds to be stopped and cleaned up.
+Quando o seu builder chama `BuilderRun.stop()` para sair do modo watch, o Architect cancela a inscrição no `Observable` do builder e chama a lógica de teardown do builder para fazer a limpeza.
+Esse comportamento também permite que builds de longa duração sejam interrompidos e limpos.
 
-In general, if your builder is watching an external event, you should separate your run into three phases.
+Em geral, se o seu builder estiver observando um evento externo, você deve separar a execução em três fases.
 
-| Phases     | Details                                                                                                                                                                                                                                       |
-| :--------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Running    | The task being performed, such as invoking a compiler. This ends when the compiler finishes and your builder emits a `BuilderOutput` object.                                                                                                  |
-| Watching   | Between two runs, watch an external event stream. For example, watch the file system for any changes. This ends when the compiler restarts, and `context.reportRunning()` is called.                                                          |
-| Completion | Either the task is fully completed, such as a compiler which needs to run a number of times, or the builder run was stopped (using `BuilderRun.stop()`). Architect executes teardown logic and unsubscribes from your builder's `Observable`. |
+| Fases      | Detalhes                                                                                                                                                                                                                                       |
+| :--------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Execução   | A tarefa sendo realizada, como invocar um compilador. Termina quando o compilador finaliza e o seu builder emite um objeto `BuilderOutput`.                                                                                                  |
+| Observação | Entre duas execuções, observar um fluxo de eventos externos. Por exemplo, observar o sistema de arquivos em busca de quaisquer mudanças. Termina quando o compilador reinicia e `context.reportRunning()` é chamado.                          |
+| Conclusão  | Ou a tarefa está totalmente concluída, como um compilador que precisa executar várias vezes, ou a execução do builder foi interrompida (usando `BuilderRun.stop()`). O Architect executa a lógica de teardown e cancela a inscrição no `Observable` do seu builder. |
 
-## Summary
+## Resumo {#summary}
 
-The CLI Builder API provides a means of changing the behavior of the Angular CLI by using builders to execute custom logic.
+A API do CLI Builder fornece um meio de alterar o comportamento do Angular CLI usando builders para executar lógica personalizada.
 
-- Builders can be synchronous or asynchronous, execute once or watch for external events, and can schedule other builders or targets.
-- Builders have option defaults specified in the `angular.json` configuration file, which can be overwritten by an alternate configuration for the target, and further overwritten by command line flags
-- The Angular team recommends that you use integration tests to test Architect builders. Use unit tests to validate the logic that the builder executes.
-- If your builder returns an `Observable`, it should clean up the builder in the teardown logic of that `Observable`.
+- Builders podem ser síncronos ou assíncronos, executar uma vez ou observar eventos externos, e podem agendar outros builders ou targets.
+- Builders têm padrões de opções especificados no arquivo de configuração `angular.json`, que podem ser sobrescritos por uma configuração alternativa do target e, em seguida, por flags da linha de comando.
+- A equipe Angular recomenda que você use testes de integração para testar builders do Architect. Use testes unitários para validar a lógica que o builder executa.
+- Se o seu builder retornar um `Observable`, ele deve limpar o builder na lógica de teardown desse `Observable`.
