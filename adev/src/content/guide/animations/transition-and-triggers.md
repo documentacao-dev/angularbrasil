@@ -88,8 +88,8 @@ Esses aliases são usados por várias funções de animação.
 
 ```ts {hideCopy}
 
-transition ( ':enter', [ … ] ); // alias para void => _
-transition ( ':leave', [ … ] ); // alias para _ => void
+transition ( ':enter', [ … ] ); // alias para void => *
+transition ( ':leave', [ … ] ); // alias para * => void
 
 ```
 

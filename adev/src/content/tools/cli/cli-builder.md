@@ -37,7 +37,7 @@ Além disso, você pode estender e personalizar o Angular criando seus próprios
 ### Estrutura de projeto do builder {#builder-project-structure}
 
 Um builder reside em uma pasta de "projeto" semelhante em estrutura a um workspace Angular, com arquivos de configuração global no nível superior e configuração mais específica em uma pasta de código-fonte, com os arquivos que definem o comportamento.
-Por exemplo, sua pasta `myBuilder` pode conter os seguintes arquivos.
+Por exemplo, sua pasta `my-builder` pode conter os seguintes arquivos.
 
 | Arquivos                 | Propósito                                                                                                   |
 | :----------------------- | :---------------------------------------------------------------------------------------------------------- |
@@ -108,7 +108,7 @@ Você pode fornecer o seguinte schema para a validação de tipo desses valores.
 
 ```json {header: "schema.json"}
 {
-  "$schema": "https://json-schema.org/schema",
+  "$schema": "http://json-schema.org/schema",
   "type": "object",
   "properties": {
     "source": {
@@ -120,6 +120,8 @@ Você pode fornecer o seguinte schema para a validação de tipo desses valores.
   }
 }
 ```
+
+HELPFUL: O valor de `$schema` é um identificador, não um link, e o Angular CLI só o reconhece com `http`. Usar `https` faz o builder falhar com um erro quando o schema é carregado.
 
 HELPFUL: Este é um exemplo mínimo, mas o uso de um schema para validação pode ser muito poderoso.
 Para mais informações, veja o [site JSON Schema](https://json-schema.org).
@@ -227,6 +229,47 @@ project:target[:configuration]
 Se o seu builder chamar outro builder, ele pode precisar ler uma string de target passada.
 Analise essa string em um objeto usando a função utilitária `targetFromTargetString()` de `@angular-devkit/architect`.
 
+## Compilando o builder {#building-the-builder}
+
+O `implementation` em `builders.json` aponta para `./dist/my-builder.js`, então o código-fonte TypeScript precisa ser compilado para JavaScript antes de o builder poder rodar.
+Instale `typescript` e `@types/node` como dependências de desenvolvimento do builder.
+
+```shell
+
+npm install --save-dev typescript @types/node
+
+```
+
+Depois, adicione um `tsconfig.json` que grave a saída em `dist` e deixe de fora os arquivos de teste.
+
+```json {header: "tsconfig.json"}
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "commonjs",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "outDir": "dist",
+    "rootDir": "src",
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.spec.ts"]
+}
+```
+
+Depois, compile o builder a partir da pasta dele.
+
+```shell
+
+npx tsc
+
+```
+
+Compile o builder de novo depois de cada alteração.
+Se `dist/my-builder.js` não existir, `ng run` falha com um erro `Cannot find module`.
+
 ## Agendar e executar {#schedule-and-run}
 
 O Architect executa os builders de forma assíncrona.
@@ -259,6 +302,8 @@ Você pode publicar o builder no npm (veja [Publicando sua Biblioteca](tools/lib
 npm install @example/copy-file
 
 ```
+
+Para testar o builder sem publicá-lo, veja [Usando um builder não publicado](#using-an-unpublished-builder).
 
 Se você criar um novo projeto com `ng new builder-test`, o arquivo `angular.json` gerado terá aproximadamente esta aparência, apenas com as configurações padrão dos builders.
 
@@ -294,7 +339,7 @@ Adicione um novo target que executará nosso builder para copiar um arquivo.
 Este target diz ao builder para copiar o arquivo `package.json`.
 
 - Vamos adicionar uma nova seção de target ao objeto `architect` do nosso projeto.
-- O target chamado `copy-package` usa nosso builder, que você publicou como `@example/copy-file`.
+- O target chamado `copy-package` usa nosso builder, `@example/copy-file:copy`. Se o builder não estiver publicado no npm, veja [Usando um builder não publicado](#using-an-unpublished-builder).
 - O objeto `options` fornece valores padrão para as duas entradas que você definiu.
   - `source` - O arquivo existente que você está copiando.
   - `destination` - O caminho para o qual você quer copiar.
@@ -341,6 +386,48 @@ ng run builder-test:copy-package --destination=package-other.json
 
 Isso copia o arquivo para `package-other.json` em vez de `package-copy.json`.
 Como você não substituiu a opção _source_, ela ainda copiará do arquivo padrão `package.json`.
+
+### Usando um builder não publicado {#using-an-unpublished-builder}
+
+Você não precisa publicar um builder para experimentá-lo.
+Depois de [compilá-lo](#building-the-builder), você pode usá-lo a partir de uma pasta local de uma das seguintes formas.
+
+#### Referencie a pasta do builder {#reference-the-folder-of-the-builder}
+
+Use um caminho relativo (começando com `./` ou `../`) a partir da raiz do workspace até a pasta que contém o `package.json` do builder, no lugar do nome do pacote.
+Para um builder na pasta `my-builder`, o target fica assim.
+
+```json {header: "angular.json"}
+{
+  "projects": {
+    "builder-test": {
+      "architect": {
+        "copy-package": {
+          "builder": "./my-builder:copy",
+          "options": {
+            "source": "package.json",
+            "destination": "package-copy.json"
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+#### Instale o builder a partir da pasta {#install-the-builder-from-its-folder}
+
+Instale com `npm` e referencie-o pelo nome do pacote, como se ele tivesse sido publicado.
+
+```shell
+
+npm install --save-dev ./my-builder
+
+```
+
+O target então usa `"builder": "@example/copy-file:copy"`, como mostrado em [Adicionando um target](#adding-a-target).
+
+Nos dois casos, execute o builder com `ng run builder-test:copy-package`.
 
 ## Testando um builder {#testing-a-builder}
 

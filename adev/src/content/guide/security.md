@@ -434,7 +434,7 @@ NOTE: A maioria dos provedores de nuvem e de CDN realiza validação automática
 
 ### Configurando hosts permitidos {#configuring-allowed-hosts}
 
-Para permitir hostnames específicos, você precisa adicioná-los à allowlist. Isso é essencial para garantir que a aplicação funcione corretamente e de forma segura quando for implantada. Os padrões aceitam wildcards para uma correspondência de hostname mais flexível.
+Para permitir hostnames específicos, você precisa adicioná-los à allowlist. Isso é essencial para garantir que a aplicação funcione corretamente e de forma segura quando for implantada. Os padrões aceitam wildcards e portas opcionais para uma correspondência de host mais flexível.
 
 Você pode configurar a opção `allowedHosts` no seu `angular.json`:
 
@@ -480,6 +480,16 @@ Para a variante Node.js `AngularNodeAppEngine`, você também pode fornecer a va
 ```bash {hideDollar}
 export NG_ALLOWED_HOSTS="example.com,*.trusted-example.com"
 ```
+
+#### Restringindo portas {#restricting-ports}
+
+Omitir a porta em uma entrada de `allowedHosts` permite requisições em qualquer porta para aquele host. Para restringir as requisições a portas específicas, acrescente `:porta` a uma entrada:
+
+- `example.com:443`: Permite `example.com` apenas na porta `443` (incluindo requisições padrão `https://example.com`).
+- `*.example.com:8443`: Permite qualquer subdomínio de `example.com` apenas na porta `8443`.
+- `[::1]:4200`: Permite o endereço de loopback IPv6 apenas na porta `4200`.
+- `localhost:*`: Permite `localhost` em qualquer porta.
+- `*:8443`: Permite qualquer host na porta `8443`.
 
 IMPORTANT: Você pode usar `*` como valor em `allowedHosts` para permitir todos os hostnames, embora isso seja geralmente desencorajado e represente um risco de segurança. Aceitar qualquer header Host pode expor sua aplicação a host header injection e a ataques de [Server-Side Request Forgery (SSRF)](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/SSRF). Essa configuração só deve ser usada quando a validação dos headers `Host` e `X-Forwarded-Host` for feita em outra camada, como um load balancer ou um reverse proxy. Para maior segurança, recomendamos usar uma lista explícita de hosts permitidos sempre que possível. Veja [GHSA-x288-3778-4hhx](https://github.com/angular/angular-cli/security/advisories/GHSA-x288-3778-4hhx) para mais detalhes.
 

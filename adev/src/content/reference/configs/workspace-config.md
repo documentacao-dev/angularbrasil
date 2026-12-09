@@ -573,7 +573,7 @@ A opção `security` é um objeto que habilita recursos de segurança individuai
 | Opções         | Detalhes |
 | :------------- | :------- |
 | `autoCsp`      | Gera uma Content Security Policy baseada em hash quando definida como `true`, ou como `{"unsafeEval": true}` para também permitir `eval`. Veja [Faça hash de scripts inline com `autoCsp`](best-practices/security#hash-inline-scripts-with-autocsp). |
-| `allowedHosts` | Os nomes de host autorizados a acessar a aplicação do lado do servidor. Veja [Prevenindo Server-Side Request Forgery (SSRF)](best-practices/security#preventing-server-side-request-forgery-ssrf). |
+| `allowedHosts` | Os nomes de host (e portas opcionais, como `example.com:443` ou `*.example.com:8443`) autorizados a acessar a aplicação do lado do servidor. Omitir a porta permite qualquer porta para esse host. Veja [Prevenindo Server-Side Request Forgery (SSRF)](best-practices/security#preventing-server-side-request-forgery-ssrf). |
 
 ### Configuração do caminho de saída {#output-path-configuration}
 

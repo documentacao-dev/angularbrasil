@@ -102,9 +102,8 @@ A tabela a seguir apresenta o status das versões do Angular em suporte.
 | :----- | :----- | :--------- | :----------- | :--------- |
 | ^22.0.0 | Ativa | 2026-06-03 | 2027-06 | 2028-06 |
 | ^21.0.0 | LTS | 2025-11-19 | 2026-06-03 | 2027-06 |
-| ^20.0.0 | LTS | 2025-05-28 | 2025-11-19 | 2026-11-28 |
 
-IMPORTANT: As versões do Angular v2 a v19 não são mais suportadas.
+IMPORTANT: As versões do Angular v2 a v20 não são mais suportadas.
 
 ### Correções LTS {#lts-fixes}
 
