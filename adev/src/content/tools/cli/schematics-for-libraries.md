@@ -1,110 +1,111 @@
-# Schematics for libraries
+<!-- ia-translate: true -->
+# Schematics para bibliotecas
 
-When you create an Angular library, you can provide and package it with schematics that integrate it with the Angular CLI.
-With your schematics, your users can use `ng add` to install an initial version of your library,
-`ng generate` to create artifacts defined in your library, and `ng update` to adjust their project for a new version of your library that introduces breaking changes.
+Quando você cria uma biblioteca Angular, pode fornecê-la e empacotá-la com schematics que a integram ao Angular CLI.
+Com seus schematics, seus usuários podem usar `ng add` para instalar uma versão inicial da sua biblioteca,
+`ng generate` para criar artefatos definidos na sua biblioteca e `ng update` para ajustar o projeto deles para uma nova versão da sua biblioteca que introduz mudanças incompatíveis.
 
-All three types of schematics can be part of a collection that you package with your library.
+Todos os três tipos de schematics podem fazer parte de uma coleção que você empacota com sua biblioteca.
 
-## Creating a schematics collection
+## Criando uma coleção de schematics {#creating-a-schematics-collection}
 
-To start a collection, you need to create the schematic files.
-The following steps show you how to add initial support without modifying any project files.
+Para iniciar uma coleção, você precisa criar os arquivos de schematic.
+Os passos a seguir mostram como adicionar suporte inicial sem modificar nenhum arquivo do projeto.
 
-1. In your library's root folder, create a `schematics` folder.
-1. In the `schematics/` folder, create an `ng-add` folder for your first schematic.
-1. At the root level of the `schematics` folder, create a `collection.json` file.
-1. Edit the `collection.json` file to define the initial schema for your collection.
+1. Na pasta raiz da sua biblioteca, crie uma pasta `schematics`.
+1. Na pasta `schematics/`, crie uma pasta `ng-add` para o seu primeiro schematic.
+1. No nível raiz da pasta `schematics`, crie um arquivo `collection.json`.
+1. Edite o arquivo `collection.json` para definir o schema inicial da sua coleção.
 
-   <docs-code header="projects/my-lib/schematics/collection.json (Schematics Collection)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/collection.1.json"/>
-   - The `$schema` path is relative to the Angular Devkit collection schema.
-   - The `schematics` object describes the named schematics that are part of this collection.
-   - The first entry is for a schematic named `ng-add`.
-     It contains the description, and points to the factory function that is called when your schematic is executed.
+   <docs-code header="projects/my-lib/schematics/collection.json (Coleção de Schematics)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/collection.1.json"/>
+   - O caminho `$schema` é relativo ao schema de coleção do Angular Devkit.
+   - O objeto `schematics` descreve os schematics nomeados que fazem parte desta coleção.
+   - A primeira entrada é para um schematic chamado `ng-add`.
+     Ela contém a descrição e aponta para a função factory que é chamada quando o seu schematic é executado.
 
-1. In your library project's `package.json` file, add a "schematics" entry with the path to your schema file.
-   The Angular CLI uses this entry to find named schematics in your collection when it runs commands.
+1. No arquivo `package.json` do projeto da sua biblioteca, adicione uma entrada "schematics" com o caminho para o arquivo de schema.
+   O Angular CLI usa essa entrada para encontrar os schematics nomeados na sua coleção quando executa comandos.
 
-<docs-code header="projects/my-lib/package.json (Schematics Collection Reference)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/package.json" region="collection"/>
+<docs-code header="projects/my-lib/package.json (Referência da Coleção de Schematics)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/package.json" region="collection"/>
 
-The initial schema that you have created tells the CLI where to find the schematic that supports the `ng add` command.
-Now you are ready to create that schematic.
+O schema inicial que você criou diz ao CLI onde encontrar o schematic que dá suporte ao comando `ng add`.
+Agora você está pronto para criar esse schematic.
 
-## Providing installation support
+## Fornecendo suporte à instalação {#providing-installation-support}
 
-A schematic for the `ng add` command can enhance the initial installation process for your users.
-The following steps define this type of schematic.
+Um schematic para o comando `ng add` pode aprimorar o processo de instalação inicial para os seus usuários.
+Os passos a seguir definem esse tipo de schematic.
 
-1. Go to the `<lib-root>/schematics/ng-add` folder.
-1. Create a `schema.json` file to define the options that the schematic accepts.
+1. Vá para a pasta `<lib-root>/schematics/ng-add`.
+1. Crie um arquivo `schema.json` para definir as opções que o schematic aceita.
 
-   <docs-code header="projects/my-lib/schematics/ng-add/schema.json (ng-add Schema)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/ng-add/schema.json"/>
+   <docs-code header="projects/my-lib/schematics/ng-add/schema.json (Schema do ng-add)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/ng-add/schema.json"/>
 
-1. Create a `schema.ts` file to define an interface for the options defined in the `schema.json` file.
+1. Crie um arquivo `schema.ts` para definir uma interface para as opções definidas no arquivo `schema.json`.
 
-   <docs-code header="projects/my-lib/schematics/ng-add/schema.ts (ng-add Schema Interface)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/ng-add/schema.ts"/>
+   <docs-code header="projects/my-lib/schematics/ng-add/schema.ts (Interface do Schema do ng-add)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/ng-add/schema.ts"/>
 
-1. Create the main file, `index.ts`, and add the source code for your schematic factory function.
+1. Crie o arquivo principal, `index.ts`, e adicione o código-fonte da função factory do seu schematic.
 
-   <docs-code header="projects/my-lib/schematics/ng-add/index.ts (ng-add Rule Factory)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/ng-add/index.ts"/>
+   <docs-code header="projects/my-lib/schematics/ng-add/index.ts (Rule Factory do ng-add)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/ng-add/index.ts"/>
 
-The Angular CLI will install the latest version of the library automatically, and this example is taking it a step further by adding the `MyLibModule` to the root of the application. The `addRootImport` function accepts a callback that needs to return a code block. You can write any code inside of the string tagged with the `code` function and any external symbol have to be wrapped with the `external` function to ensure that the appropriate import statements are generated.
+O Angular CLI instalará automaticamente a versão mais recente da biblioteca, e este exemplo vai um passo além ao adicionar o `MyLibModule` à raiz da aplicação. A função `addRootImport` aceita um callback que precisa retornar um bloco de código. Você pode escrever qualquer código dentro da string marcada com a função `code`, e qualquer símbolo externo precisa ser envolvido com a função `external` para garantir que as instruções de import apropriadas sejam geradas.
 
-### Define dependency type
+### Definir tipo de dependência {#define-dependency-type}
 
-Use the `save` option of `ng-add` to configure if the library should be added to the `dependencies`, the `devDependencies`, or not saved at all in the project's `package.json` configuration file.
+Use a opção `save` do `ng-add` para configurar se a biblioteca deve ser adicionada às `dependencies`, às `devDependencies` ou não ser salva no arquivo de configuração `package.json` do projeto.
 
-<docs-code header="projects/my-lib/package.json (ng-add Reference)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/package.json" region="ng-add"/>
+<docs-code header="projects/my-lib/package.json (Referência do ng-add)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/package.json" region="ng-add"/>
 
-Possible values are:
+Os valores possíveis são:
 
-| Values              | Details                                 |
-| :------------------ | :-------------------------------------- |
-| `false`             | Don't add the package to `package.json` |
-| `true`              | Add the package to the dependencies     |
-| `"dependencies"`    | Add the package to the dependencies     |
-| `"devDependencies"` | Add the package to the devDependencies  |
+| Valores             | Detalhes                                 |
+| :------------------ | :--------------------------------------- |
+| `false`             | Não adiciona o pacote ao `package.json`  |
+| `true`              | Adiciona o pacote às dependencies        |
+| `"dependencies"`    | Adiciona o pacote às dependencies        |
+| `"devDependencies"` | Adiciona o pacote às devDependencies     |
 
-## Building your schematics
+## Construindo seus schematics {#building-your-schematics}
 
-To bundle your schematics together with your library, you must configure the library to build the schematics separately, then add them to the bundle.
-You must build your schematics _after_ you build your library, so they are placed in the correct directory.
+Para empacotar seus schematics junto com a sua biblioteca, você deve configurar a biblioteca para construir os schematics separadamente e depois adicioná-los ao pacote.
+Você deve construir os schematics _depois_ de construir a biblioteca, para que sejam colocados no diretório correto.
 
-- Your library needs a custom TypeScript configuration file with instructions on how to compile your schematics into your distributed library
-- To add the schematics to the library bundle, add scripts to the library's `package.json` file
+- Sua biblioteca precisa de um arquivo de configuração TypeScript personalizado com instruções sobre como compilar seus schematics na biblioteca distribuída
+- Para adicionar os schematics ao pacote da biblioteca, adicione scripts ao arquivo `package.json` da biblioteca
 
-Assume you have a library project `my-lib` in your Angular workspace.
-To tell the library how to build the schematics, add a `tsconfig.schematics.json` file next to the generated `tsconfig.lib.json` file that configures the library build.
+Suponha que você tenha uma biblioteca `my-lib` no seu workspace Angular.
+Para dizer à biblioteca como construir os schematics, adicione um arquivo `tsconfig.schematics.json` ao lado do arquivo `tsconfig.lib.json` gerado, que configura o build da biblioteca.
 
-1. Edit the `tsconfig.schematics.json` file to add the following content.
+1. Edite o arquivo `tsconfig.schematics.json` para adicionar o seguinte conteúdo.
 
-   <docs-code header="projects/my-lib/tsconfig.schematics.json (TypeScript Config)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/tsconfig.schematics.json"/>
+   <docs-code header="projects/my-lib/tsconfig.schematics.json (Configuração TypeScript)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/tsconfig.schematics.json"/>
 
-   | Options   | Details                                                                                                          |
+   | Opções    | Detalhes                                                                                                         |
    | :-------- | :--------------------------------------------------------------------------------------------------------------- |
-   | `rootDir` | Specifies that your `schematics` folder contains the input files to be compiled.                                 |
-   | `outDir`  | Maps to the library's output folder. By default, this is the `dist/my-lib` folder at the root of your workspace. |
+   | `rootDir` | Especifica que sua pasta `schematics` contém os arquivos de entrada a serem compilados.                          |
+   | `outDir`  | Aponta para a pasta de saída da biblioteca. Por padrão, é a pasta `dist/my-lib` na raiz do seu workspace.        |
 
-1. Add a `package.json` file to the `schematics` folder to mark your schematics as CommonJS.
-   The `ng build` command outputs your library as ES modules (`"type": "module"` in `dist/my-lib/package.json`).
-   Without this file, Node.js loads your compiled schematics as ES modules too.
+1. Adicione um arquivo `package.json` à pasta `schematics` para marcar seus schematics como CommonJS.
+   O comando `ng build` gera sua biblioteca como ES modules (`"type": "module"` em `dist/my-lib/package.json`).
+   Sem esse arquivo, o Node.js também carrega seus schematics compilados como ES modules.
 
-   <docs-code header="projects/my-lib/schematics/package.json (Module Format)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/package.json"/>
+   <docs-code header="projects/my-lib/schematics/package.json (Formato de módulo)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/package.json"/>
 
-1. To make sure your schematics source files get compiled into the library bundle, add the following scripts to the `package.json` file in your library project's root folder \(`projects/my-lib`\).
+1. Para garantir que os arquivos-fonte dos seus schematics sejam compilados no pacote da biblioteca, adicione os seguintes scripts ao arquivo `package.json` na pasta raiz do projeto da sua biblioteca \(`projects/my-lib`\).
 
-   <docs-code header="projects/my-lib/package.json (Build Scripts)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/package.json"/>
-   - The `build` script compiles your schematic using the custom `tsconfig.schematics.json` file
-   - The `postbuild` script copies the schematic files after the `build` script completes
-   - Both the `build` and the `postbuild` scripts require the `copyfiles` and `typescript` dependencies.
-     To install the dependencies, navigate to the path defined in `devDependencies` and run `npm install` before you run the scripts.
+   <docs-code header="projects/my-lib/package.json (Scripts de Build)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/package.json"/>
+   - O script `build` compila seu schematic usando o arquivo personalizado `tsconfig.schematics.json`
+   - O script `postbuild` copia os arquivos de schematic após a conclusão do script `build`
+   - Tanto o script `build` quanto o `postbuild` exigem as dependências `copyfiles` e `typescript`.
+     Para instalar as dependências, acesse o caminho definido em `devDependencies` e execute `npm install` antes de executar os scripts.
 
-## Providing generation support
+## Fornecendo suporte à geração {#providing-generation-support}
 
-You can add a named schematic to your collection that lets your users use the `ng generate` command to create an artifact that is defined in your library.
+Você pode adicionar um schematic nomeado à sua coleção que permite que seus usuários usem o comando `ng generate` para criar um artefato definido na sua biblioteca.
 
-We'll assume that your library defines a service, `my-service`, that requires some setup.
-You want your users to be able to generate it using the following CLI command.
+Vamos supor que sua biblioteca defina um service, `my-service`, que requer alguma configuração.
+Você quer que seus usuários possam gerá-lo usando o seguinte comando do CLI.
 
 ```shell
 
@@ -112,50 +113,50 @@ ng generate my-lib:my-service
 
 ```
 
-To begin, create a new subfolder, `my-service`, in the `schematics` folder.
+Para começar, crie uma nova subpasta, `my-service`, na pasta `schematics`.
 
-### Configure the new schematic
+### Configurar o novo schematic {#configure-the-new-schematic}
 
-When you add a schematic to the collection, you have to point to it in the collection's schema, and provide configuration files to define options that a user can pass to the command.
+Ao adicionar um schematic à coleção, você precisa apontá-lo no schema da coleção e fornecer arquivos de configuração para definir as opções que um usuário pode passar ao comando.
 
-1. Edit the `schematics/collection.json` file to point to the new schematic subfolder, and include a pointer to a schema file that specifies inputs for the new schematic.
+1. Edite o arquivo `schematics/collection.json` para apontar para a nova subpasta do schematic e incluir uma referência a um arquivo de schema que especifica as entradas do novo schematic.
 
-   <docs-code header="projects/my-lib/schematics/collection.json (Schematics Collection)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/collection.json"/>
+   <docs-code header="projects/my-lib/schematics/collection.json (Coleção de Schematics)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/collection.json"/>
 
-1. Go to the `<lib-root>/schematics/my-service` folder.
-1. Create a `schema.json` file and define the available options for the schematic.
+1. Vá para a pasta `<lib-root>/schematics/my-service`.
+1. Crie um arquivo `schema.json` e defina as opções disponíveis para o schematic.
 
-   <docs-code header="projects/my-lib/schematics/my-service/schema.json (Schematic JSON Schema)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/schema.json"/>
-   - _id_: A unique ID for the schema in the collection.
-   - _title_: A human-readable description of the schema.
-   - _type_: A descriptor for the type provided by the properties.
-   - _properties_: An object that defines the available options for the schematic.
+   <docs-code header="projects/my-lib/schematics/my-service/schema.json (JSON Schema do Schematic)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/schema.json"/>
+   - _id_: Um ID único para o schema na coleção.
+   - _title_: Uma descrição legível do schema.
+   - _type_: Um descritor para o tipo fornecido pelas propriedades.
+   - _properties_: Um objeto que define as opções disponíveis para o schematic.
 
-   Each option associates key with a type, description, and optional alias.
-   The type defines the shape of the value you expect, and the description is displayed when the user requests usage help for your schematic.
+   Cada opção associa uma chave a um tipo, uma descrição e um alias opcional.
+   O tipo define o formato do valor esperado, e a descrição é exibida quando o usuário solicita ajuda de uso para o seu schematic.
 
-   See the workspace schema for additional customizations for schematic options.
+   Veja o schema do workspace para personalizações adicionais das opções de schematic.
 
-1. Create a `schema.ts` file and define an interface that stores the values of the options defined in the `schema.json` file.
+1. Crie um arquivo `schema.ts` e defina uma interface que armazena os valores das opções definidas no arquivo `schema.json`.
 
-   <docs-code header="projects/my-lib/schematics/my-service/schema.ts (Schematic Interface)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/schema.ts"/>
+   <docs-code header="projects/my-lib/schematics/my-service/schema.ts (Interface do Schematic)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/schema.ts"/>
 
-   | Options | Details                                                                                                                                     |
-   | :------ | :------------------------------------------------------------------------------------------------------------------------------------------ |
-   | name    | The name you want to provide for the created service.                                                                                       |
-   | path    | Overrides the path provided to the schematic. The default path value is based on the current working directory.                             |
-   | project | Provides a specific project to run the schematic on. In the schematic, you can provide a default if the option is not provided by the user. |
+   | Opções  | Detalhes                                                                                                                                       |
+   | :------ | :--------------------------------------------------------------------------------------------------------------------------------------------- |
+   | name    | O nome que você deseja dar ao service criado.                                                                                                  |
+   | path    | Substitui o caminho fornecido ao schematic. O valor padrão do caminho é baseado no diretório de trabalho atual.                                |
+   | project | Fornece um projeto específico no qual executar o schematic. No schematic, você pode definir um padrão caso a opção não seja fornecida pelo usuário. |
 
-### Add template files
+### Adicionar arquivos de template {#add-template-files}
 
-To add artifacts to a project, your schematic needs its own template files.
-Schematic templates support special syntax to execute code and variable substitution.
+Para adicionar artefatos a um projeto, seu schematic precisa dos seus próprios arquivos de template.
+Templates de schematic suportam uma sintaxe especial para executar código e substituir variáveis.
 
-1. Create a `files/` folder inside the `schematics/my-service/` folder.
-1. Create a file named `__name@dasherize__.service.ts.template` that defines a template to use for generating files.
-   This template will generate a service that already has Angular's `HttpClient` injected into an `http` property.
+1. Crie uma pasta `files/` dentro da pasta `schematics/my-service/`.
+1. Crie um arquivo chamado `__name@dasherize__.service.ts.template` que define um template a ser usado para gerar arquivos.
+   Este template vai gerar um service que já tem o `HttpClient` do Angular injetado em uma propriedade `http`.
 
-   ```ts {header: "projects/my-lib/schematics/my-service/files/__name@dasherize__.service.ts.template (Schematic Template)"}
+   ```ts {header: "projects/my-lib/schematics/my-service/files/__name@dasherize__.service.ts.template (Template do Schematic)"}
 
    import { Service, inject } from '@angular/core';
    import { HttpClient } from '@angular/common/http';
@@ -167,108 +168,108 @@ Schematic templates support special syntax to execute code and variable substitu
 
    ```
 
-   - The `classify` and `dasherize` methods are utility functions that your schematic uses to transform your source template and filename.
-   - The `name` is provided as a property from your factory function.
-     It is the same `name` you defined in the schema.
+   - Os métodos `classify` e `dasherize` são funções utilitárias que seu schematic usa para transformar o template de origem e o nome do arquivo.
+   - O `name` é fornecido como uma propriedade da sua função factory.
+     É o mesmo `name` que você definiu no schema.
 
-### Add the factory function
+### Adicionar a função factory {#add-the-factory-function}
 
-Now that you have the infrastructure in place, you can define the main function that performs the modifications you need in the user's project.
+Agora que a infraestrutura está no lugar, você pode definir a função principal que executa as modificações necessárias no projeto do usuário.
 
-The Schematics framework provides a file templating system, which supports both path and content templates.
-The system operates on placeholders defined inside files or paths that loaded in the input `Tree`.
-It fills these in using values passed into the `Rule`.
+O framework Schematics fornece um sistema de templates de arquivo, que suporta templates de caminho e de conteúdo.
+O sistema opera sobre placeholders definidos dentro de arquivos ou caminhos carregados na `Tree` de entrada.
+Ele os preenche usando valores passados para a `Rule`.
 
-For details of these data structures and syntax, see the [Schematics README](https://github.com/angular/angular-cli/blob/main/packages/angular_devkit/schematics/README.md).
+Para detalhes dessas estruturas de dados e da sintaxe, veja o [README do Schematics](https://github.com/angular/angular-cli/blob/main/packages/angular_devkit/schematics/README.md).
 
-1. Create the main file `index.ts` and add the source code for your schematic factory function.
-1. First, import the schematics definitions you will need.
-   The Schematics framework offers many utility functions to create and use rules when running a schematic.
+1. Crie o arquivo principal `index.ts` e adicione o código-fonte da sua função factory de schematic.
+1. Primeiro, importe as definições de schematics de que você vai precisar.
+   O framework Schematics oferece muitas funções utilitárias para criar e usar regras ao executar um schematic.
 
    <docs-code header="projects/my-lib/schematics/my-service/index.ts (Imports)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.ts" region="schematics-imports"/>
 
-1. Import the defined schema interface that provides the type information for your schematic's options.
+1. Importe a interface de schema definida, que fornece as informações de tipo para as opções do seu schematic.
 
-   <docs-code header="projects/my-lib/schematics/my-service/index.ts (Schema Import)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.ts" region="schema-imports"/>
+   <docs-code header="projects/my-lib/schematics/my-service/index.ts (Import do Schema)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.ts" region="schema-imports"/>
 
-1. To build up the generation schematic, start with an empty rule factory.
+1. Para construir o schematic de geração, comece com uma rule factory vazia.
 
-   <docs-code header="projects/my-lib/schematics/my-service/index.ts (Initial Rule)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.1.ts" region="factory"/>
+   <docs-code header="projects/my-lib/schematics/my-service/index.ts (Regra Inicial)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.1.ts" region="factory"/>
 
-This rule factory returns the tree without modification.
-The options are the option values passed through from the `ng generate` command.
+Esta rule factory retorna a tree sem modificação.
+As opções são os valores passados pelo comando `ng generate`.
 
-## Define a generation rule
+## Definir uma regra de geração {#define-a-generation-rule}
 
-You now have the framework in place for creating the code that actually modifies the user's application to set it up for the service defined in your library.
+Agora você tem o framework no lugar para criar o código que de fato modifica a aplicação do usuário, configurando-a para o service definido na sua biblioteca.
 
-The Angular workspace where the user installed your library contains multiple projects \(applications and libraries\).
-The user can specify the project on the command line, or let it default.
-In either case, your code needs to identify the specific project to which this schematic is being applied, so that you can retrieve information from the project configuration.
+O workspace Angular onde o usuário instalou sua biblioteca contém vários projetos (aplicações e bibliotecas).
+O usuário pode especificar o projeto na linha de comando ou deixar o valor padrão.
+Em qualquer caso, seu código precisa identificar o projeto específico ao qual este schematic está sendo aplicado, para que você possa recuperar informações da configuração do projeto.
 
-Do this using the `Tree` object that is passed in to the factory function.
-The `Tree` methods give you access to the complete file tree in your workspace, letting you read and write files during the execution of the schematic.
+Faça isso usando o objeto `Tree` que é passado para a função factory.
+Os métodos de `Tree` dão acesso à árvore completa de arquivos do seu workspace, permitindo ler e escrever arquivos durante a execução do schematic.
 
-### Get the project configuration
+### Obter a configuração do projeto {#get-the-project-configuration}
 
-1. To determine the destination project, use the `workspaces.readWorkspace` method to read the contents of the workspace configuration file, `angular.json`.
-   To use `workspaces.readWorkspace` you need to create a `workspaces.WorkspaceHost` from the `Tree`.
-   Add the following code to your factory function.
+1. Para determinar o projeto de destino, use o método `workspaces.readWorkspace` para ler o conteúdo do arquivo de configuração do workspace, `angular.json`.
+   Para usar `workspaces.readWorkspace`, você precisa criar um `workspaces.WorkspaceHost` a partir da `Tree`.
+   Adicione o seguinte código à sua função factory.
 
-   <docs-code header="projects/my-lib/schematics/my-service/index.ts (Schema Import)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.ts" region="workspace"/>
+   <docs-code header="projects/my-lib/schematics/my-service/index.ts (Import do Schema)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.ts" region="workspace"/>
 
-1. Now that you have the project name, use it to retrieve the project-specific configuration information.
+1. Agora que você tem o nome do projeto, use-o para recuperar as informações de configuração específicas do projeto.
 
-   <docs-code header="projects/my-lib/schematics/my-service/index.ts (Project)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.ts" region="project-info"/>
+   <docs-code header="projects/my-lib/schematics/my-service/index.ts (Projeto)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.ts" region="project-info"/>
 
-   The `workspace.projects` object contains all the project-specific configuration information.
+   O objeto `workspace.projects` contém todas as informações de configuração específicas de cada projeto.
 
-1. The `options.path` determines where the schematic template files are moved to once the schematic is applied.
+1. O `options.path` determina para onde os arquivos de template do schematic são movidos depois que o schematic é aplicado.
 
-   The `path` option in the schematic's schema is substituted by default with the current working directory.
-   If the `path` is not defined, use the `sourceRoot` from the project configuration along with the `projectType`.
+   A opção `path` no schema do schematic é substituída, por padrão, pelo diretório de trabalho atual.
+   Se o `path` não estiver definido, use o `sourceRoot` da configuração do projeto junto com o `projectType`.
 
-   <docs-code header="projects/my-lib/schematics/my-service/index.ts (Project Info)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.ts" region="path"/>
+   <docs-code header="projects/my-lib/schematics/my-service/index.ts (Informações do Projeto)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.ts" region="path"/>
 
-### Define the rule
+### Definir a regra {#define-the-rule}
 
-A `Rule` can use external template files, transform them, and return another `Rule` object with the transformed template.
-Use the templating to generate any custom files required for your schematic.
+Uma `Rule` pode usar arquivos de template externos, transformá-los e retornar outro objeto `Rule` com o template transformado.
+Use o templating para gerar quaisquer arquivos personalizados necessários para o seu schematic.
 
-1. Add the following code to your factory function.
+1. Adicione o seguinte código à sua função factory.
 
-   <docs-code header="projects/my-lib/schematics/my-service/index.ts (Template transform)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.ts" region="template"/>
+   <docs-code header="projects/my-lib/schematics/my-service/index.ts (Transformação de Template)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.ts" region="template"/>
 
-   | Methods            | Details                                                                                                                                                                                                                                          |
-   | :----------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-   | `apply()`          | Applies multiple rules to a source and returns the transformed source. It takes 2 arguments, a source and an array of rules.                                                                                                                     |
-   | `url()`            | Reads source files from your filesystem, relative to the schematic.                                                                                                                                                                              |
-   | `applyTemplates()` | Receives an argument of methods and properties you want make available to the schematic template and the schematic filenames. It returns a `Rule`. This is where you define the `classify()` and `dasherize()` methods, and the `name` property. |
-   | `classify()`       | Takes a value and returns the value in title case. For example, if the provided name is `my service`, it is returned as `MyService`.                                                                                                             |
-   | `dasherize()`      | Takes a value and returns the value in dashed and lowercase. For example, if the provided name is MyService, it is returned as `my-service`.                                                                                                     |
-   | `move()`           | Moves the provided source files to their destination when the schematic is applied.                                                                                                                                                              |
+   | Métodos            | Detalhes                                                                                                                                                                                                                                               |
+   | :----------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | `apply()`          | Aplica múltiplas regras a uma origem e retorna a origem transformada. Recebe 2 argumentos, uma origem e um array de regras.                                                                                                                             |
+   | `url()`            | Lê arquivos-fonte do seu sistema de arquivos, relativos ao schematic.                                                                                                                                                                                  |
+   | `applyTemplates()` | Recebe um argumento com métodos e propriedades que você deseja disponibilizar para o template do schematic e para os nomes de arquivo do schematic. Retorna uma `Rule`. É aqui que você define os métodos `classify()` e `dasherize()`, e a propriedade `name`. |
+   | `classify()`       | Recebe um valor e retorna o valor em title case. Por exemplo, se o nome fornecido for `my service`, ele é retornado como `MyService`.                                                                                                                   |
+   | `dasherize()`      | Recebe um valor e retorna o valor em dashed e minúsculas. Por exemplo, se o nome fornecido for MyService, ele é retornado como `my-service`.                                                                                                           |
+   | `move()`           | Move os arquivos-fonte fornecidos para o destino quando o schematic é aplicado.                                                                                                                                                                        |
 
-1. Finally, the rule factory must return a rule.
+1. Por fim, a rule factory deve retornar uma regra.
 
-   <docs-code header="projects/my-lib/schematics/my-service/index.ts (Chain Rule)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.ts" region="chain"/>
+   <docs-code header="projects/my-lib/schematics/my-service/index.ts (Encadear Regras)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.ts" region="chain"/>
 
-   The `chain()` method lets you combine multiple rules into a single rule, so that you can perform multiple operations in a single schematic.
-   Here you are only merging the template rules with any code executed by the schematic.
+   O método `chain()` permite combinar múltiplas regras em uma única regra, para que você possa executar várias operações em um único schematic.
+   Aqui você está apenas mesclando as regras de template com qualquer código executado pelo schematic.
 
-See a complete example of the following schematic rule function.
+Veja um exemplo completo da função de regra do schematic a seguir.
 
 <docs-code header="projects/my-lib/schematics/my-service/index.ts" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.ts"/>
 
-For more information about rules and utility methods, see [Provided Rules](https://github.com/angular/angular-cli/tree/main/packages/angular_devkit/schematics#provided-rules).
+Para mais informações sobre regras e métodos utilitários, veja [Provided Rules](https://github.com/angular/angular-cli/tree/main/packages/angular_devkit/schematics#provided-rules).
 
-## Running your library schematic
+## Executando seu schematic de biblioteca {#running-your-library-schematic}
 
-After you build your library and schematics, you can install the schematics collection to run against your project.
-The following steps show you how to generate a service using the schematic you created earlier.
+Depois de construir sua biblioteca e seus schematics, você pode instalar a coleção de schematics para executá-la no seu projeto.
+Os passos a seguir mostram como gerar um service usando o schematic que você criou anteriormente.
 
-### Build your library and schematics
+### Construir sua biblioteca e schematics {#build-your-library-and-schematics}
 
-From the root of your workspace, run the `ng build` command for your library.
+Na raiz do seu workspace, execute o comando `ng build` para a sua biblioteca.
 
 ```shell
 
@@ -276,7 +277,7 @@ ng build my-lib
 
 ```
 
-Then, you change into your library directory to build the schematic
+Em seguida, entre no diretório da sua biblioteca para construir o schematic
 
 ```shell
 
@@ -285,11 +286,11 @@ npm run build
 
 ```
 
-### Link the library
+### Vincular a biblioteca {#link-the-library}
 
-Your library and schematics are packaged and placed in the `dist/my-lib` folder at the root of your workspace.
-For running the schematic, you need to link the library into your `node_modules` folder.
-From the root of your workspace, run the `npm link` command with the path to your distributable library.
+Sua biblioteca e seus schematics são empacotados e colocados na pasta `dist/my-lib` na raiz do seu workspace.
+Para executar o schematic, você precisa vincular a biblioteca na sua pasta `node_modules`.
+Na raiz do seu workspace, execute o comando `npm link` com o caminho para a sua biblioteca distribuível.
 
 ```shell
 
@@ -297,9 +298,9 @@ npm link dist/my-lib
 
 ```
 
-### Run the schematic
+### Executar o schematic {#run-the-schematic}
 
-Now that your library is installed, run the schematic using the `ng generate` command.
+Agora que sua biblioteca está instalada, execute o schematic usando o comando `ng generate`.
 
 ```shell
 
@@ -307,7 +308,7 @@ ng generate my-lib:my-service --name my-data
 
 ```
 
-In the console, you see that the schematic was run and the `my-data.service.ts` file was created in your application folder.
+No console, você verá que o schematic foi executado e que o arquivo `my-data.service.ts` foi criado na pasta da sua aplicação.
 
 ```shell {hideCopy}
 
