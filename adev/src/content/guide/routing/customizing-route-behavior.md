@@ -249,6 +249,8 @@ export class CustomRouteReuseStrategy implements RouteReuseStrategy {
 
 IMPORTANT: Os [recursos](guide/routing/data-fetching-with-resources#resource-inheritance) de rota herdados não funcionam com uma `RouteReuseStrategy` customizada que desanexa uma rota sem também desanexar os ancestrais dos quais ela depende.
 
+IMPORTANT: Uma rota desanexada mantém o injector original do seu componente. Se uma estratégia desanexar uma rota sem também desanexar um ancestral cujos `providers` de componente ela depende, o componente reanexado continua usando os serviços do ancestral destruído, em vez dos recriados. Para evitar isso, desanexe o ancestral comum ou forneça os serviços compartilhados no nível da rota ou do ambiente.
+
 ### Destruindo manualmente detached route handles {#manually-destroying-detached-route-handles}
 
 Ao implementar uma `RouteReuseStrategy` customizada, pode ser necessário destruir manualmente um `DetachedRouteHandle` caso você decida descartá-lo sem reanexá-lo. Por exemplo, se sua estratégia tiver um limite de tamanho de cache ou expirar os handles após um certo tempo, você precisa garantir que o componente e o seu estado sejam destruídos corretamente para evitar vazamentos de memória.

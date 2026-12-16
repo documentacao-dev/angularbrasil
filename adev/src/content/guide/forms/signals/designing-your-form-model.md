@@ -165,9 +165,9 @@ createAccountForm = form<CreateAccountFormModel>(
 Com essa representação, todos os subcampos de que precisamos agora existem, e podemos vinculá-los usando a diretiva `[formField]` no nosso template.
 
 ```html
-First: <input [formField]="createAccountForm.name.first" /> Last:
-<input [formField]="createAccountForm.name.last" /> Username:
-<input [formField]="createAccountForm.username" />
+First: <input [formField]="createAccountForm.name.first" />
+Last: <input [formField]="createAccountForm.name.last" />
+Username: <input [formField]="createAccountForm.username" />
 ```
 
 #### Campos ocultos ou indisponíveis condicionalmente {#fields-that-are-conditionally-hidden-or-unavailable}
@@ -179,14 +179,22 @@ Name: <input type="text" />
 
 <section>
   <h2>Payment Info</h2>
-  <input type="radio" /> Credit Card @if (/* credit card selected */) {
-  <section>
-    Card Number <input type="text" /> Security Code <input type="text" /> Expiration
-    <input type="text" />
-  </section>
+  <input type="radio" /> Credit Card
+  @if (/* credit card selected */) {
+    <section>
+      Card Number
+      <input type="text" /> Security Code
+      <input type="text" /> Expiration
+      <input type="text" />
+    </section>
   }
-  <input type="radio" /> Bank Account @if (/* bank account selected */) {
-  <section>Account Number <input type="text" /> Routing Number <input type="text" /></section>
+  <input type="radio" /> Bank Account
+  @if (/* bank account selected */) {
+    <section>
+      Account Number
+      <input type="text" /> Routing Number
+      <input type="text" />
+    </section>
   }
 </section>
 ```

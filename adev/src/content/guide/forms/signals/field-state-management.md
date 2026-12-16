@@ -66,7 +66,7 @@ Além de `value()`, o estado do campo inclui signals para validação, rastreame
 | **[Interação](#interaction-state)**     | `touched()`  | O usuário focou e saiu do campo (se for interativo)                                       |
 |                                         | `dirty()`    | O usuário modificou o campo (se for interativo), mesmo que o valor seja igual ao inicial  |
 | **[Disponibilidade](#availability-state)** | `disabled()` | O campo está desabilitado e não afeta o estado do formulário pai                        |
-|                                         | `hidden()`   | Indica que o campo deve ser ocultado; a visibilidade no template é controlada com `@if`   |
+|                                         | `hidden()`   | Indica que o campo deve ser ocultado e não afeta o estado do formulário pai; a visibilidade no template é controlada com `@if`   |
 |                                         | `readonly()` | O campo é somente leitura e não afeta o estado do formulário pai                          |
 
 Esses signals permitem criar experiências de formulário responsivas, que reagem ao comportamento do usuário. As seções abaixo exploram cada categoria em detalhes.
@@ -570,7 +570,7 @@ export class Signup {
   signupModel = signal({email: '', password: ''});
 
   signupForm = form(this.signupModel, (schemaPath) => {
-    email(schemaPath.email);
+    email(schemaPath.email, {message: 'Enter a valid email'});
   });
 }
 ```

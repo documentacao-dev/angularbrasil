@@ -86,6 +86,12 @@ Para dizer à biblioteca como construir os schematics, adicione um arquivo `tsco
    | `rootDir` | Especifica que sua pasta `schematics` contém os arquivos de entrada a serem compilados.                          |
    | `outDir`  | Aponta para a pasta de saída da biblioteca. Por padrão, é a pasta `dist/my-lib` na raiz do seu workspace.        |
 
+1. Adicione um arquivo `package.json` à pasta `schematics` para marcar seus schematics como CommonJS.
+   O comando `ng build` gera sua biblioteca como ES modules (`"type": "module"` em `dist/my-lib/package.json`).
+   Sem esse arquivo, o Node.js também carrega seus schematics compilados como ES modules.
+
+   <docs-code header="projects/my-lib/schematics/package.json (Formato de módulo)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/package.json"/>
+
 1. Para garantir que os arquivos-fonte dos seus schematics sejam compilados no pacote da biblioteca, adicione os seguintes scripts ao arquivo `package.json` na pasta raiz do projeto da sua biblioteca \(`projects/my-lib`\).
 
    <docs-code header="projects/my-lib/package.json (Scripts de Build)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/package.json"/>
@@ -152,7 +158,7 @@ Templates de schematic suportam uma sintaxe especial para executar código e sub
 
    ```ts {header: "projects/my-lib/schematics/my-service/files/__name@dasherize__.service.ts.template (Template do Schematic)"}
 
-   import { Service } from '@angular/core';
+   import { Service, inject } from '@angular/core';
    import { HttpClient } from '@angular/common/http';
 
    @Service()
@@ -211,8 +217,6 @@ Os métodos de `Tree` dão acesso à árvore completa de arquivos do seu workspa
    Adicione o seguinte código à sua função factory.
 
    <docs-code header="projects/my-lib/schematics/my-service/index.ts (Import do Schema)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.ts" region="workspace"/>
-
-   Certifique-se de verificar se o contexto existe e de lançar o erro apropriado.
 
 1. Agora que você tem o nome do projeto, use-o para recuperar as informações de configuração específicas do projeto.
 

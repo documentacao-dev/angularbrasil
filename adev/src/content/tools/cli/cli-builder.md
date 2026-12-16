@@ -149,10 +149,7 @@ No arquivo `package.json`, adicione uma chave `builders` que indica à ferrament
   "name": "@example/copy-file",
   "version": "1.0.0",
   "description": "Builder for copying files",
-  "builders": "builders.json",
-  "dependencies": {
-    "@angular/build": "^21.2.0"
-  }
+  "builders": "builders.json"
 }
 ```
 
@@ -232,10 +229,11 @@ Analise essa string em um objeto usando a função utilitária `targetFromTarget
 ## Compilando o builder {#building-the-builder}
 
 O `implementation` em `builders.json` aponta para `./dist/my-builder.js`, então o código-fonte TypeScript precisa ser compilado para JavaScript antes de o builder poder rodar.
-Instale `typescript` e `@types/node` como dependências de desenvolvimento do builder.
+Instale `@angular-devkit/architect` e `@angular-devkit/core`, que o builder importa, como dependências do builder, e `typescript` e `@types/node` como dependências de desenvolvimento.
 
 ```shell
 
+npm install @angular-devkit/architect @angular-devkit/core
 npm install --save-dev typescript @types/node
 
 ```
