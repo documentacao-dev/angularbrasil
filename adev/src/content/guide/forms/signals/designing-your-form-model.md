@@ -164,7 +164,7 @@ createAccountForm = form<CreateAccountFormModel>(
 );
 ```
 
-Com essa representação, todos os subcampos de que precisamos agora existem, e podemos vinculá-los usando a diretiva `[formField]` no nosso template.
+Com essa representação, todos os subcampos de que precisamos agora existem, e podemos vinculá-los usando a directive `[formField]` no nosso template.
 
 ```html
 First: <input [formField]="createAccountForm.name.first" /> Last:
@@ -324,7 +324,7 @@ function formModelToDomainModel(formModel: MyFormModel): MyDomainModel { ... }
 
 ### Do modelo de domínio para o modelo de formulário {#domain-model-to-form-model}
 
-Quando criamos um formulário para editar um modelo de domínio existente no sistema, normalmente recebemos esse modelo de domínio como um `input()` do componente do formulário ou do backend (por exemplo, via um resource). Em ambos os casos, `linkedSignal` oferece uma excelente forma de aplicar a transformação.
+Quando criamos um formulário para editar um modelo de domínio existente no sistema, normalmente recebemos esse modelo de domínio como um `input()` do component do formulário ou do backend (por exemplo, via um resource). Em ambos os casos, `linkedSignal` oferece uma excelente forma de aplicar a transformação.
 
 No caso em que recebemos o modelo de domínio como um `input()`, podemos usar `linkedSignal` para criar um modelo de formulário gravável a partir do signal de entrada.
 
@@ -416,7 +416,7 @@ class MyForm {
 }
 ```
 
-Os exemplos acima mostram uma conversão pura do modelo de formulário para o modelo de domínio. No entanto, é perfeitamente aceitável considerar o estado completo do formulário, além apenas do valor do modelo. Por exemplo, para economizar bytes, podemos querer enviar ao servidor apenas atualizações parciais, com base no que o usuário alterou. Nesse caso, a nossa função de conversão pode ser projetada para receber o estado inteiro do formulário e retornar um modelo de domínio esparso, com base nos valores e na sujeira do formulário.
+Os exemplos acima mostram uma conversão pura do modelo de formulário para o modelo de domínio. No entanto, é perfeitamente aceitável considerar o estado completo do formulário, além apenas do valor do modelo. Por exemplo, para economizar bytes, podemos querer enviar ao servidor apenas atualizações parciais, com base no que o usuário alterou. Nesse caso, a nossa função de conversão pode ser projetada para receber o estado inteiro do formulário e retornar um modelo de domínio esparso, com base nos valores e no estado dirty do formulário.
 
 ```ts
 type Sparse<T> = T extends object ? {

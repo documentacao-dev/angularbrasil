@@ -22,7 +22,7 @@ O compilador não verifica se o valor de `user.address.city` é atribuível ao i
 
 O compilador também tem algumas limitações importantes neste modo:
 
-- Importante: ele não verifica as views embarcadas, como `@if`, `@for`, `*ngIf`, `*ngFor` ou outras views embarcadas de `<ng-template>`.
+- Mais importante, ele não verifica as views embarcadas, como `@if`, `@for`, `*ngIf`, `*ngFor` ou outras views embarcadas de `<ng-template>`.
 - Ele não descobre os tipos de `#refs`, os resultados de pipes nem o tipo de `$event` nos event bindings.
 
 Em muitos casos, essas coisas acabam com o tipo `any`, o que pode fazer com que partes subsequentes da expressão não sejam verificadas.
@@ -79,7 +79,7 @@ Também podem ocorrer falsos positivos quando os tipos de uma biblioteca Angular
 
 - Quando os tipos de uma biblioteca estão errados ou incompletos \(por exemplo, faltando `null | undefined` se a biblioteca não foi escrita pensando em `strictNullChecks`\)
 - Quando os tipos de input de uma biblioteca são restritivos demais e a biblioteca não adicionou metadados apropriados para que o Angular identifique isso.
-  Isso geralmente acontece com inputs booleanos desabilitados ou outros inputs booleanos comuns usados como atributos, por exemplo, `<input disabled>`.
+  Isso geralmente acontece com `disabled` ou outros inputs booleanos comuns usados como atributos, por exemplo, `<input disabled>`.
 
 - Ao usar `$event.target` em eventos DOM \(por causa da possibilidade de propagação de eventos, `$event.target` nos tipos do DOM não tem o tipo que você pode esperar\)
 

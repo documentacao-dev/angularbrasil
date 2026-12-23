@@ -25,7 +25,7 @@ const loginModel = signal<LoginData>({
 
 ### 2. Passe o modelo de formulário para `form()` para criar um `FieldTree` {#2-pass-the-form-model-to-form-to-create-a-fieldtree}
 
-Em seguida, você passa o modelo de formulário para a função `form()` para criar uma **field tree**, uma estrutura de objeto que espelha o formato do seu modelo e permite acessar os campos com notação de ponto:
+Em seguida, você passa o modelo de formulário para a função `form()` para criar uma **field tree**, uma estrutura de objeto que espelha o formato do seu modelo e permite acessar os campos com notação de ponto.
 
 Tanto o objeto raiz do formulário quanto as suas propriedades aninhadas são nós `FieldTree`:
 

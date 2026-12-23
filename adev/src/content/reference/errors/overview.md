@@ -27,14 +27,14 @@
 | `NG0505`  | [Sem informação de hidratação na resposta do servidor](errors/NG0505)                      |
 | `NG0506`  | [NgZone permanece instável](errors/NG0506)                                                  |
 | `NG0507`  | [Conteúdo HTML foi alterado após SSR](errors/NG0507)                                        |
-| `NG0509`  | [Node Ausente no Caminho da Hidratação](errors/NG0509)                              |
+| `NG0509`  | [Nó Ausente no Caminho da Hidratação](errors/NG0509)                                |
 | `NG0512`  | [Texto Ausente na Hidratação](errors/NG0512)                                        |
 | `NG0600`  | [Escrita de signal em contexto não permitido](errors/NG0600)                                |
 | `NG0602`  | [Chamada de função não permitida dentro de contexto reativo](errors/NG0602)                 |
 | `NG0750`  | [Dependências de @defer falharam ao carregar](errors/NG0750)                                |
 | `NG0751`  | [Comportamento de @defer quando HMR está habilitado](errors/NG0751)                         |
 | `NG0904`  | [Valor não seguro usado em um contexto de URL de recurso](errors/NG0904)                    |
-| `NG0910`  | [Bindings inseguros em um elemento iframe](errors/NG0910)                                  |
+| `NG0910`  | [Bindings inseguros em um elemento](errors/NG0910)                                         |
 | `NG0912`  | [Colisão na geração de ID do component](errors/NG0912)                                     |
 | `NG0913`  | [Avisos de desempenho em tempo de execução](errors/NG0913)                                  |
 | `NG0919`  | [Dependência Circular Detectada](errors/NG0919)                                             |

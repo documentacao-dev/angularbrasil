@@ -252,7 +252,7 @@ Cada `HttpEvent` relatado no fluxo de eventos tem um `type` que distingue o que 
 | -------------------------------- | ---------------------------------------------------------------------------------- |
 | `HttpEventType.Sent`             | A requisição foi despachada para o servidor                                        |
 | `HttpEventType.UploadProgress`   | Um `HttpUploadProgressEvent` informando o progresso no upload do corpo da requisição |
-| `HttpEventType.ResponseHeader`   | O cabeçalho da resposta foi recebido, incluindo status e headers                   |
+| `HttpEventType.ResponseHeader`   | Os headers da resposta foram recebidos, incluindo o status                         |
 | `HttpEventType.DownloadProgress` | Um `HttpDownloadProgressEvent` informando o progresso no download do corpo da resposta |
 | `HttpEventType.Response`         | A resposta inteira foi recebida, incluindo o corpo da resposta                     |
 | `HttpEventType.User`             | Um evento personalizado de um interceptor HTTP.                                    |

@@ -489,7 +489,7 @@ export NG_ALLOWED_HOSTS="example.com,*.trusted-example.com"
 
 #### Restringindo portas {#restricting-ports}
 
-Omitir a porta em uma entrada de `allowedHosts` permite requisições em qualquer porta para aquele host. Para restringir as requisições a portas específicas, acrescente `:porta` a uma entrada:
+Omitir a porta em uma entrada de `allowedHosts` permite requisições em qualquer porta para aquele host. Para restringir as requisições a portas específicas, acrescente `:port` a uma entrada:
 
 - `example.com:443`: Permite `example.com` apenas na porta `443` (incluindo requisições padrão `https://example.com`).
 - `*.example.com:8443`: Permite qualquer subdomínio de `example.com` apenas na porta `8443`.

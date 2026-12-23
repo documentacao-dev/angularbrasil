@@ -154,7 +154,7 @@ Escreva dois hífens depois de `global`. Um único hífen, como em `--global-bra
 
 ### Usando propriedades com namespace no TypeScript {#using-namespaced-properties-in-typescript}
 
-Prefira um binding de estilo como `[style.--primary-color]`, que o Angular aplica o namespace por você. Quando você usa uma API do DOM, passe o nome que você escreveu nos seus estilos para [`CssVarNamespacer`](api/platform-browser/CssVarNamespacer), incluindo os `--` iniciais:
+Prefira um binding de estilo como `[style.--primary-color]`, no qual o Angular aplica o namespace por você. Quando você usa uma API do DOM, passe o nome que você escreveu nos seus estilos para [`CssVarNamespacer`](api/platform-browser/CssVarNamespacer), incluindo os `--` iniciais:
 
 ```angular-ts {header: "profile-photo.ts"}
 import {Component, ElementRef, inject} from '@angular/core';
