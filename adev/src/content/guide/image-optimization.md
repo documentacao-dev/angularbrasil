@@ -1,37 +1,39 @@
-# Getting started with NgOptimizedImage
+<!-- ia-translate: true -->
 
-The `NgOptimizedImage` directive makes it easy to adopt performance best practices for loading images.
+# Começando com NgOptimizedImage
 
-The directive ensures that the loading of the [Largest Contentful Paint (LCP)](https://web.dev/lcp) image is prioritized by:
+A directive `NgOptimizedImage` facilita a adoção de boas práticas de performance para carregamento de imagens.
 
-- Automatically setting the `fetchpriority` attribute on the `<img>` tag
-- Lazy loading other images by default
-- Automatically generating a preconnect link tag in the document head
-- Automatically generating a `srcset` attribute
-- Generating a [preload hint](https://developer.mozilla.org/docs/Web/HTML/Link_types/preload) if app is using SSR
+A directive garante que o carregamento da imagem [Largest Contentful Paint (LCP)](https://web.dev/lcp) seja priorizado ao:
 
-In addition to optimizing the loading of the LCP image, `NgOptimizedImage` enforces a number of image best practices, such as:
+- Configurar automaticamente o atributo `fetchpriority` na tag `<img>`
+- Fazer lazy loading de outras imagens por padrão
+- Gerar automaticamente uma tag de link preconnect no head do documento
+- Gerar automaticamente um atributo `srcset`
+- Gerar uma [dica de preload](https://developer.mozilla.org/docs/Web/HTML/Link_types/preload) se a aplicação estiver usando SSR
 
-- Using [image CDN URLs to apply image optimizations](https://web.dev/image-cdns/#how-image-cdns-use-urls-to-indicate-optimization-options)
-- Preventing layout shift by requiring `width` and `height`
-- Warning if `width` or `height` have been set incorrectly
-- Warning if the image will be visually distorted when rendered
+Além de otimizar o carregamento da imagem LCP, `NgOptimizedImage` aplica várias boas práticas de imagem, tais como:
 
-If you're using a background image in CSS, [start here](#how-to-migrate-your-background-image).
+- Usar [URLs de CDN de imagem para aplicar otimizações de imagem](https://web.dev/image-cdns/#how-image-cdns-use-urls-to-indicate-optimization-options)
+- Prevenir layout shift ao exigir `width` e `height`
+- Avisar se `width` ou `height` foram configurados incorretamente
+- Avisar se a imagem será visualmente distorcida quando renderizada
 
-NOTE: Although the `NgOptimizedImage` directive was made a stable feature in Angular version 15, it has been backported and is available as a stable feature in versions 13.4.0 and 14.3.0 as well.
+Se você estiver usando uma imagem de background em CSS, [comece aqui](#how-to-migrate-your-background-image).
 
-## Getting Started
+NOTE: Embora a directive `NgOptimizedImage` tenha se tornado uma funcionalidade estável na versão 15 do Angular, ela foi backportada e está disponível como funcionalidade estável nas versões 13.4.0 e 14.3.0 também.
+
+## Começando {#getting-started}
 
 <docs-workflow>
-<docs-step title="Import `NgOptimizedImage` directive">
-Import `NgOptimizedImage` directive from `@angular/common`:
+<docs-step title="Importar a directive `NgOptimizedImage` {#import-ngoptimizedimage-directive}">
+Importe a directive `NgOptimizedImage` de `@angular/common`:
 
 ```ts
 import {NgOptimizedImage} from '@angular/common';
 ```
 
-and include it into the `imports` array of a standalone component or an NgModule:
+e inclua-a no array `imports` de um component standalone ou de um NgModule:
 
 ```ts
 imports: [
@@ -41,93 +43,93 @@ imports: [
 ```
 
 </docs-step>
-<docs-step title="(Optional) Set up a Loader">
-An image loader is not **required** in order to use NgOptimizedImage, but using one with an image CDN enables powerful performance features, including automatic `srcset`s for your images.
+<docs-step title="(Opcional) Configurar um Loader {#optional-set-up-a-loader}">
+Um image loader **não é obrigatório** para usar NgOptimizedImage, mas usar um com uma CDN de imagem habilita funcionalidades poderosas de performance, incluindo `srcset`s automáticos para suas imagens.
 
-A brief guide for setting up a loader can be found in the [Configuring an Image Loader](#configuring-an-image-loader-for-ngoptimizedimage) section at the end of this page.
+Um guia breve para configurar um loader pode ser encontrado na seção [Configurando um image loader](#configuring-an-image-loader-for-ngoptimizedimage) no final desta página.
 </docs-step>
-<docs-step title="Enable the directive">
-To activate the `NgOptimizedImage` directive, replace your image's `src` attribute with `ngSrc`.
+<docs-step title="Ativar a directive {#enable-the-directive}">
+Para ativar a directive `NgOptimizedImage`, substitua o atributo `src` da sua imagem por `ngSrc`.
 
 ```html
 <img ngSrc="cat.jpg" />
 ```
 
-If you're using a [built-in third-party loader](#built-in-loaders), make sure to omit the base URL path from `src`, as that will be prepended automatically by the loader.
+Se você estiver usando um [loader nativo de terceiros](#built-in-loaders), certifique-se de omitir o caminho da URL base do `src`, pois ele será adicionado automaticamente pelo loader.
 </docs-step>
-<docs-step title="Mark images as `priority`">
-Always mark the [LCP image](https://web.dev/lcp/#what-elements-are-considered) on your page as `priority` to prioritize its loading.
+<docs-step title="Marcar imagens como `priority` {#mark-images-as-priority}">
+Sempre marque a [imagem LCP](https://web.dev/lcp/#what-elements-are-considered) na sua página como `priority` para priorizar o carregamento dela.
 
 ```html
 <img ngSrc="cat.jpg" width="400" height="200" priority />
 ```
 
-Marking an image as `priority` applies the following optimizations:
+Marcar uma imagem como `priority` aplica as seguintes otimizações:
 
-- Sets `fetchpriority=high` (read more about priority hints [here](https://web.dev/priority-hints))
-- Sets `loading=eager` (read more about native lazy loading [here](https://web.dev/browser-level-image-lazy-loading))
-- Automatically generates a [preload link element](https://developer.mozilla.org/docs/Web/HTML/Link_types/preload) if [rendering on the server](guide/ssr).
+- Define `fetchpriority=high` (leia mais sobre priority hints [aqui](https://web.dev/priority-hints))
+- Define `loading=eager` (leia mais sobre lazy loading nativo [aqui](https://web.dev/browser-level-image-lazy-loading))
+- Gera automaticamente um [elemento de link preload](https://developer.mozilla.org/docs/Web/HTML/Link_types/preload) se estiver [renderizando no servidor](guide/ssr).
 
-Angular displays a warning during development if the LCP element is an image that does not have the `priority` attribute. A page’s LCP element can vary based on a number of factors - such as the dimensions of a user's screen, so a page may have multiple images that should be marked `priority`. See [CSS for Web Vitals](https://web.dev/css-web-vitals/#images-and-largest-contentful-paint-lcp) for more details.
+O Angular exibe um aviso durante o desenvolvimento se o elemento LCP é uma imagem que não tem o atributo `priority`. O elemento LCP de uma página pode variar com base em vários fatores, como as dimensões da tela do usuário, então uma página pode ter múltiplas imagens que devem ser marcadas como `priority`. Veja [CSS for Web Vitals](https://web.dev/css-web-vitals/#images-and-largest-contentful-paint-lcp) para mais detalhes.
 </docs-step>
-<docs-step title="Include Width and Height">
-In order to prevent [image-related layout shifts](https://web.dev/css-web-vitals/#images-and-layout-shifts), NgOptimizedImage requires that you specify a height and width for your image, as follows:
+<docs-step title="Incluir Width e Height {#include-width-and-height}">
+Para prevenir [layout shifts relacionados a imagens](https://web.dev/css-web-vitals/#images-and-layout-shifts), NgOptimizedImage requer que você especifique altura e largura para sua imagem, da seguinte forma:
 
 ```html
 <img ngSrc="cat.jpg" width="400" height="200" />
 ```
 
-For **responsive images** (images which you've styled to grow and shrink relative to the viewport), the `width` and `height` attributes should be the intrinsic size of the image file. For responsive images it's also important to [set a value for `sizes`.](#responsive-images)
+Para **imagens responsivas** (imagens que você estilizou para crescer e diminuir em relação ao viewport), os atributos `width` e `height` devem ser o tamanho intrínseco do arquivo de imagem. Para imagens responsivas também é importante [definir um valor para `sizes`.](#responsive-images)
 
-For **fixed size images**, the `width` and `height` attributes should reflect the desired rendered size of the image. The aspect ratio of these attributes should always match the intrinsic aspect ratio of the image.
+Para **imagens de tamanho fixo**, os atributos `width` e `height` devem refletir o tamanho de renderização desejado da imagem. A proporção desses atributos deve sempre corresponder à proporção intrínseca da imagem.
 
-NOTE: If you don't know the size of your images, consider using "fill mode" to inherit the size of the parent container, as described below.
+NOTE: Se você não souber o tamanho de suas imagens, considere usar o "fill mode" para herdar o tamanho do container pai, conforme descrito abaixo.
 </docs-step>
 </docs-workflow>
 
-## Using `fill` mode
+## Usando o modo `fill` {#using-fill-mode}
 
-In cases where you want to have an image fill a containing element, you can use the `fill` attribute. This is often useful when you want to achieve a "background image" behavior. It can also be helpful when you don't know the exact width and height of your image, but you do have a parent container with a known size that you'd like to fit your image into (see "object-fit" below).
+Nos casos em que você deseja que uma imagem preencha um elemento container, você pode usar o atributo `fill`. Isso é frequentemente útil quando você quer obter um comportamento de "imagem de background". Também pode ser útil quando você não sabe a largura e a altura exatas da sua imagem, mas tem um container pai com um tamanho conhecido no qual gostaria de ajustar sua imagem (veja "object-fit" abaixo).
 
-When you add the `fill` attribute to your image, you do not need and should not include a `width` and `height`, as in this example:
+Quando você adiciona o atributo `fill` à sua imagem, você não precisa e não deve incluir `width` e `height`, como neste exemplo:
 
 ```html
 <img ngSrc="cat.jpg" fill />
 ```
 
-You can use the [object-fit](https://developer.mozilla.org/docs/Web/CSS/object-fit) CSS property to change how the image will fill its container. If you style your image with `object-fit: "contain"`, the image will maintain its aspect ratio and be "letterboxed" to fit the element. If you set `object-fit: "cover"`, the element will retain its aspect ratio, fully fill the element, and some content may be "cropped" off.
+Você pode usar a propriedade CSS [object-fit](https://developer.mozilla.org/docs/Web/CSS/object-fit) para mudar como a imagem preencherá seu container. Se você estilizar sua imagem com `object-fit: "contain"`, a imagem manterá sua proporção e será "letterboxed" para caber no elemento. Se você definir `object-fit: "cover"`, o elemento reterá sua proporção, preencherá completamente o elemento, e parte do conteúdo pode ser "cortada".
 
-See visual examples of the above at the [MDN object-fit documentation.](https://developer.mozilla.org/docs/Web/CSS/object-fit)
+Veja exemplos visuais do acima na [documentação object-fit do MDN.](https://developer.mozilla.org/docs/Web/CSS/object-fit)
 
-You can also style your image with the [object-position property](https://developer.mozilla.org/docs/Web/CSS/object-position) to adjust its position within its containing element.
+Você também pode estilizar sua imagem com a [propriedade object-position](https://developer.mozilla.org/docs/Web/CSS/object-position) para ajustar sua posição dentro de seu elemento container.
 
-IMPORTANT: For the "fill" image to render properly, its parent element **must** be styled with `position: "relative"`, `position: "fixed"`, or `position: "absolute"`.
+IMPORTANT: Para que a imagem "fill" renderize adequadamente, seu elemento pai **deve** ser estilizado com `position: "relative"`, `position: "fixed"`, ou `position: "absolute"`.
 
-## How to migrate your background image
+## Como migrar sua imagem de background {#how-to-migrate-your-background-image}
 
-Here's a simple step-by-step process for migrating from `background-image` to `NgOptimizedImage`. For these steps, we'll refer to the element that has an image background as the "containing element":
+Aqui está um processo simples passo a passo para migrar de `background-image` para `NgOptimizedImage`. Para estes passos, vamos nos referir ao elemento que tem uma imagem de background como o "elemento container":
 
-1. Remove the `background-image` style from the containing element.
-2. Ensure that the containing element has `position: "relative"`, `position: "fixed"`, or `position: "absolute"`.
-3. Create a new image element as a child of the containing element, using `ngSrc` to enable the `NgOptimizedImage` directive.
-4. Give that element the `fill` attribute. Do not include a `height` and `width`.
-5. If you believe this image might be your [LCP element](https://web.dev/lcp/), add the `priority` attribute to the image element.
+1. Remova o estilo `background-image` do elemento container.
+2. Certifique-se de que o elemento container tem `position: "relative"`, `position: "fixed"`, ou `position: "absolute"`.
+3. Crie um novo elemento de imagem como filho do elemento container, usando `ngSrc` para habilitar a directive `NgOptimizedImage`.
+4. Dê a esse elemento o atributo `fill`. Não inclua `height` e `width`.
+5. Se você acredita que esta imagem pode ser seu [elemento LCP](https://web.dev/lcp/), adicione o atributo `priority` ao elemento de imagem.
 
-You can adjust how the background image fills the container as described in the [Using fill mode](#using-fill-mode) section.
+Você pode ajustar como a imagem de background preenche o container conforme descrito na seção [Usando o modo fill](#using-fill-mode).
 
-## Using placeholders
+## Usando placeholders {#using-placeholders}
 
-### Automatic placeholders
+### Placeholders automáticos {#automatic-placeholders}
 
-NgOptimizedImage can display an automatic low-resolution placeholder for your image if you're using a CDN or image host that provides automatic image resizing. Take advantage of this feature by adding the `placeholder` attribute to your image:
+NgOptimizedImage pode exibir um placeholder automático de baixa resolução para sua imagem se você estiver usando uma CDN ou host de imagem que fornece redimensionamento automático de imagem. Aproveite esse recurso adicionando o atributo `placeholder` à sua imagem:
 
 ```html
 <img ngSrc="cat.jpg" width="400" height="200" placeholder />
 ```
 
-Adding this attribute automatically requests a second, smaller version of the image using your specified image loader. This small image will be applied as a `background-image` style with a CSS blur while your image loads. If no image loader is provided, no placeholder image can be generated and an error will be thrown.
+Adicionar este atributo solicita automaticamente uma segunda versão menor da imagem usando o seu image loader especificado. Esta imagem pequena será aplicada como um estilo `background-image` com um blur CSS enquanto sua imagem carrega. Se nenhum image loader for fornecido, nenhuma imagem placeholder pode ser gerada e um erro será lançado.
 
-The default size for generated placeholders is 30px wide. You can change this size by specifying a pixel value in the `IMAGE_CONFIG` provider, as seen below:
+O tamanho padrão para placeholders gerados é 30px de largura. Você pode mudar este tamanho especificando um valor em pixels no provider `IMAGE_CONFIG`, conforme visto abaixo:
 
 ```ts
 providers: [
@@ -140,49 +142,49 @@ providers: [
 ],
 ```
 
-If you want sharp edges around your blurred placeholder, you can wrap your image in a containing `<div>` with the `overflow: hidden` style. As long as the `<div>` is the same size as the image (such as by using the `width: fit-content` style), the "fuzzy edges" of the placeholder will be hidden.
+Se você quiser bordas nítidas ao redor do seu placeholder desfocado, pode envolver sua imagem em uma `<div>` container com o estilo `overflow: hidden`. Desde que a `<div>` tenha o mesmo tamanho da imagem (como usando o estilo `width: fit-content`), as "bordas difusas" do placeholder ficarão ocultas.
 
-### Data URL placeholders
+### Placeholders de Data URL {#data-url-placeholders}
 
-You can also specify a placeholder using a base64 [data URL](https://developer.mozilla.org/docs/Web/HTTP/Basics_of_HTTP/Data_URLs) without an image loader. The data url format is `data:image/[imagetype];[data]`, where `[imagetype]` is the image format, just as `png`, and `[data]` is a base64 encoding of the image. That encoding can be done using the command line or in JavaScript. For specific commands, see [the MDN documentation](https://developer.mozilla.org/docs/Web/HTTP/Basics_of_HTTP/Data_URLs#encoding_data_into_base64_format). An example of a data URL placeholder with truncated data is shown below:
+Você também pode especificar um placeholder usando uma [data URL](https://developer.mozilla.org/docs/Web/HTTP/Basics_of_HTTP/Data_URLs) base64 sem um image loader. O formato da data URL é `data:image/[imagetype];[data]`, onde `[imagetype]` é o formato da imagem, como `png`, e `[data]` é uma codificação base64 da imagem. Essa codificação pode ser feita usando a linha de comando ou em JavaScript. Para comandos específicos, veja [a documentação do MDN](https://developer.mozilla.org/docs/Web/HTTP/Basics_of_HTTP/Data_URLs#encoding_data_into_base64_format). Um exemplo de um placeholder de data URL com dados truncados é mostrado abaixo:
 
 ```html
 <img ngSrc="cat.jpg" width="400" height="200" placeholder="data:image/png;base64,iVBORw0K..." />
 ```
 
-However, large data URLs increase the size of your Angular bundles and slow down page load. If you cannot use an image loader, the Angular team recommends keeping base64 placeholder images smaller than 4KB and using them exclusively on critical images. In addition to decreasing placeholder dimensions, consider changing image formats or parameters used when saving images. At very low resolutions, these parameters can have a large effect on file size.
+No entanto, data URLs grandes aumentam o tamanho dos seus bundles Angular e deixam o carregamento da página mais lento. Se você não puder usar um image loader, o time do Angular recomenda manter imagens placeholder em base64 menores que 4KB e usá-las exclusivamente em imagens críticas. Além de diminuir as dimensões do placeholder, considere mudar os formatos de imagem ou os parâmetros usados ao salvar imagens. Em resoluções muito baixas, esses parâmetros podem ter um grande efeito no tamanho do arquivo.
 
-### Non-blurred placeholders
+### Placeholders sem blur {#non-blurred-placeholders}
 
-By default, NgOptimizedImage applies a CSS blur effect to image placeholders. To render a placeholder without blur, provide a `placeholderConfig` argument with an object that includes the `blur` property, set to false. For example:
+Por padrão, NgOptimizedImage aplica um efeito de blur CSS aos placeholders de imagem. Para renderizar um placeholder sem blur, forneça um argumento `placeholderConfig` com um objeto que inclui a propriedade `blur`, definida como false. Por exemplo:
 
 ```html
 <img ngSrc="cat.jpg" width="400" height="200" placeholder [placeholderConfig]="{blur: false}" />
 ```
 
-## Adjusting image styling
+## Ajustando a estilização da imagem {#adjusting-image-styling}
 
-Depending on the image's styling, adding `width` and `height` attributes may cause the image to render differently. `NgOptimizedImage` warns you if your image styling renders the image at a distorted aspect ratio.
+Dependendo da estilização da imagem, adicionar os atributos `width` e `height` pode fazer com que a imagem seja renderizada de forma diferente. `NgOptimizedImage` avisa você se a estilização da sua imagem renderiza a imagem com uma proporção distorcida.
 
-You can typically fix this by adding `height: auto` or `width: auto` to your image styles. For more information, see the [web.dev article on the `<img>` tag](https://web.dev/patterns/web-vitals-patterns/images/img-tag).
+Você normalmente pode corrigir isso adicionando `height: auto` ou `width: auto` aos estilos da sua imagem. Para mais informações, veja o [artigo do web.dev sobre a tag `<img>`](https://web.dev/patterns/web-vitals-patterns/images/img-tag).
 
-If the `width` and `height` attribute on the image are preventing you from sizing the image the way you want with CSS, consider using `fill` mode instead, and styling the image's parent element.
+Se os atributos `width` e `height` na imagem estiverem impedindo você de dimensionar a imagem da forma que deseja com CSS, considere usar o modo `fill` no lugar, e estilizar o elemento pai da imagem.
 
-## Performance Features
+## Funcionalidades de performance {#performance-features}
 
-NgOptimizedImage includes a number of features designed to improve loading performance in your app. These features are described in this section.
+NgOptimizedImage inclui várias funcionalidades projetadas para melhorar a performance de carregamento na sua aplicação. Essas funcionalidades são descritas nesta seção.
 
-### Add resource hints
+### Adicionar resource hints {#add-resource-hints}
 
-A [`preconnect` resource hint](https://web.dev/preconnect-and-dns-prefetch) for your image origin ensures that the LCP image loads as quickly as possible.
+Uma [resource hint `preconnect`](https://web.dev/preconnect-and-dns-prefetch) para a origem da sua imagem garante que a imagem LCP carregue o mais rápido possível.
 
-Preconnect links are automatically generated for domains provided as an argument to a [loader](#optional-set-up-a-loader). If an image origin cannot be automatically identified, and no preconnect link is detected for the LCP image, `NgOptimizedImage` will warn during development. In that case, you should manually add a resource hint to `index.html`. Within the `<head>` of the document, add a `link` tag with `rel="preconnect"`, as shown below:
+Links preconnect são gerados automaticamente para domínios fornecidos como argumento para um [loader](#optional-set-up-a-loader). Se uma origem de imagem não puder ser identificada automaticamente, e nenhum link preconnect for detectado para a imagem LCP, `NgOptimizedImage` avisará durante o desenvolvimento. Nesse caso, você deve adicionar manualmente uma resource hint ao `index.html`. Dentro do `<head>` do documento, adicione uma tag `link` com `rel="preconnect"`, como mostrado abaixo:
 
 ```html
 <link rel="preconnect" href="https://my.cdn.origin" />
 ```
 
-To disable preconnect warnings, inject the `PRECONNECT_CHECK_BLOCKLIST` token:
+Para desabilitar os avisos de preconnect, injete o token `PRECONNECT_CHECK_BLOCKLIST`:
 
 ```ts
 
@@ -192,37 +194,37 @@ providers: [
 
 ```
 
-See more information on automatic preconnect generation [here](#why-is-a-preconnect-element-not-being-generated-for-my-image-domain).
+Veja mais informações sobre a geração automática de preconnect [aqui](#why-is-a-preconnect-element-not-being-generated-for-my-image-domain).
 
-### Request images at the correct size with automatic `srcset`
+### Solicitar imagens no tamanho correto com `srcset` automático {#request-images-at-the-correct-size-with-automatic-srcset}
 
-Defining a [`srcset` attribute](https://developer.mozilla.org/docs/Web/API/HTMLImageElement/srcset) ensures that the browser requests an image at the right size for your user's viewport, so it doesn't waste time downloading an image that's too large. `NgOptimizedImage` generates an appropriate `srcset` for the image, based on the presence and value of the [`sizes` attribute](https://developer.mozilla.org/docs/Web/API/HTMLImageElement/sizes) on the image tag.
+Definir um [atributo `srcset`](https://developer.mozilla.org/docs/Web/API/HTMLImageElement/srcset) garante que o browser solicite uma imagem no tamanho certo para o viewport do seu usuário, então ele não perde tempo baixando uma imagem que é muito grande. `NgOptimizedImage` gera um `srcset` apropriado para a imagem, com base na presença e no valor do [atributo `sizes`](https://developer.mozilla.org/docs/Web/API/HTMLImageElement/sizes) na tag de imagem.
 
-#### Fixed-size images
+#### Imagens de tamanho fixo {#fixed-size-images}
 
-If your image should be "fixed" in size (i.e. the same size across devices, except for [pixel density](https://web.dev/codelab-density-descriptors/)), there is no need to set a `sizes` attribute. A `srcset` can be generated automatically from the image's width and height attributes with no further input required.
+Se sua imagem deve ter tamanho "fixo" (ou seja, o mesmo tamanho em todos os dispositivos, exceto pela [densidade de pixels](https://web.dev/codelab-density-descriptors/)), não há necessidade de definir um atributo `sizes`. Um `srcset` pode ser gerado automaticamente a partir dos atributos width e height da imagem, sem nenhuma entrada adicional.
 
-Example srcset generated:
+Exemplo de srcset gerado:
 
 ```html
 <img ... srcset="image-400w.jpg 1x, image-800w.jpg 2x" />
 ```
 
-#### Responsive images
+#### Imagens responsivas {#responsive-images}
 
-If your image should be responsive (i.e. grow and shrink according to viewport size), then you will need to define a [`sizes` attribute](https://developer.mozilla.org/docs/Web/API/HTMLImageElement/sizes) to generate the `srcset`.
+Se sua imagem deve ser responsiva (ou seja, crescer e diminuir de acordo com o tamanho do viewport), então você precisará definir um [atributo `sizes`](https://developer.mozilla.org/docs/Web/API/HTMLImageElement/sizes) para gerar o `srcset`.
 
-If you haven't used `sizes` before, a good place to start is to set it based on viewport width. For example, if your CSS causes the image to fill 100% of viewport width, set `sizes` to `100vw` and the browser will select the image in the `srcset` that is closest to the viewport width (after accounting for pixel density). If your image is only likely to take up half the screen (ex: in a sidebar), set `sizes` to `50vw` to ensure the browser selects a smaller image. And so on.
+Se você não usou `sizes` antes, um bom lugar para começar é defini-lo com base na largura do viewport. Por exemplo, se seu CSS faz com que a imagem preencha 100% da largura do viewport, defina `sizes` como `100vw` e o browser selecionará a imagem no `srcset` que está mais próxima da largura do viewport (depois de considerar a densidade de pixels). Se sua imagem provavelmente ocupará apenas metade da tela (ex: em uma sidebar), defina `sizes` como `50vw` para garantir que o browser selecione uma imagem menor. E assim por diante.
 
-If you find that the above does not cover your desired image behavior, see the documentation on [advanced sizes values](#advanced-sizes-values).
+Se você achar que o acima não cobre o comportamento desejado da sua imagem, veja a documentação sobre [valores avançados de sizes](#advanced-sizes-values).
 
-Note that for lazy-loaded images, `NgOptimizedImage` automatically prepends `"auto"` to the provided `sizes` value. This is an optimization that increases the accuracy of srcset selection on browsers which support `sizes="auto"`, and is ignored by browsers which do not. Images that are not lazy-loaded, such as `priority` images, keep the `sizes` value as provided.
+Note que, para imagens com lazy loading, `NgOptimizedImage` adiciona automaticamente `"auto"` ao início do valor de `sizes` fornecido. Esta é uma otimização que aumenta a precisão da seleção do srcset em browsers que suportam `sizes="auto"`, e é ignorada por browsers que não suportam. Imagens que não usam lazy loading, como as imagens `priority`, mantêm o valor de `sizes` como fornecido.
 
-By default, the responsive breakpoints are:
+Por padrão, os breakpoints responsivos são:
 
 `[16, 32, 48, 64, 96, 128, 256, 384, 640, 750, 828, 1080, 1200, 1920, 2048, 3840]`
 
-If you would like to customize these breakpoints, you can do so using the `IMAGE_CONFIG` provider:
+Se você quiser customizar esses breakpoints, pode fazer isso usando o provider `IMAGE_CONFIG`:
 
 ```ts
 providers: [
@@ -235,27 +237,27 @@ providers: [
 ],
 ```
 
-If you would like to manually define a `srcset` attribute, you can provide your own using the `ngSrcset` attribute:
+Se você quiser definir manualmente um atributo `srcset`, pode fornecer o seu próprio usando o atributo `ngSrcset`:
 
 ```html
 <img ngSrc="hero.jpg" ngSrcset="100w, 200w, 300w" />
 ```
 
-If the `ngSrcset` attribute is present, `NgOptimizedImage` generates and sets the `srcset` based on the sizes included. Do not include image file names in `ngSrcset` - the directive infers this information from `ngSrc`. The directive supports both width descriptors (e.g. `100w`) and density descriptors (e.g. `1x`).
+Se o atributo `ngSrcset` estiver presente, `NgOptimizedImage` gera e define o `srcset` com base nos tamanhos incluídos. Não inclua nomes de arquivo de imagem no `ngSrcset` - a directive infere essa informação do `ngSrc`. A directive suporta tanto descritores de largura (ex: `100w`) quanto descritores de densidade (ex: `1x`).
 
 ```html
 <img ngSrc="hero.jpg" ngSrcset="100w, 200w, 300w" sizes="50vw" />
 ```
 
-### Disabling automatic srcset generation
+### Desabilitando a geração automática de srcset {#disabling-automatic-srcset-generation}
 
-To disable srcset generation for a single image, add the `disableOptimizedSrcset` attribute on the image:
+Para desabilitar a geração de srcset para uma única imagem, adicione o atributo `disableOptimizedSrcset` na imagem:
 
 ```html
 <img ngSrc="about.jpg" disableOptimizedSrcset />
 ```
 
-You can also combine `disableOptimizedSrcset` with a predefined `[srcset]` binding, such as when your backend returns pre-signed image URLs. `NgOptimizedImage` passes the `[srcset]` value through to the `<img>` element and uses it for `imagesrcset` on server-side preload `<link>` tags for `priority` images:
+Você também pode combinar `disableOptimizedSrcset` com um binding `[srcset]` predefinido, por exemplo quando seu backend retorna URLs de imagem pré-assinadas. `NgOptimizedImage` repassa o valor de `[srcset]` para o elemento `<img>` e o usa em `imagesrcset` nas tags `<link>` de preload do lado do servidor para imagens `priority`:
 
 ```html
 <img
@@ -268,80 +270,80 @@ You can also combine `disableOptimizedSrcset` with a predefined `[srcset]` bindi
 />
 ```
 
-### Disabling image lazy loading
+### Desabilitando lazy loading de imagem {#disabling-image-lazy-loading}
 
-By default, `NgOptimizedImage` sets `loading=lazy` for all images that are not marked `priority`. You can disable this behavior for non-priority images by setting the `loading` attribute. This attribute accepts values: `eager`, `auto`, and `lazy`. [See the documentation for the standard image `loading` attribute for details](https://developer.mozilla.org/docs/Web/API/HTMLImageElement/loading#value).
+Por padrão, `NgOptimizedImage` define `loading=lazy` para todas as imagens que não estão marcadas como `priority`. Você pode desabilitar esse comportamento para imagens não-priority definindo o atributo `loading`. Este atributo aceita os valores `eager`, `auto` e `lazy`. [Veja a documentação do atributo `loading` padrão de imagem para detalhes](https://developer.mozilla.org/docs/Web/API/HTMLImageElement/loading#value).
 
 ```html
 <img ngSrc="cat.jpg" width="400" height="200" loading="eager" />
 ```
 
-### Controlling image decoding
+### Controlando a decodificação da imagem {#controlling-image-decoding}
 
-By default, `NgOptimizedImage` sets `decoding="auto"` for all images. This allows the browser to decide the optimal time to decode an image after it has been fetched. When an image is marked as `priority`, Angular automatically sets `decoding="sync"` to ensure the image is decoded and painted as early as possible helping improve **Largest Contentful Paint (LCP)** performance.
+Por padrão, `NgOptimizedImage` define `decoding="auto"` para todas as imagens. Isso permite que o browser decida o momento ideal para decodificar uma imagem depois que ela foi baixada. Quando uma imagem é marcada como `priority`, o Angular define automaticamente `decoding="sync"` para garantir que a imagem seja decodificada e pintada o mais cedo possível, ajudando a melhorar a performance de **Largest Contentful Paint (LCP)**.
 
-You can override the default `auto` for non-priority images by explicitly setting the `decoding` attribute. Priority images always use `decoding="sync"`.  
-[See the documentation for the standard image `decoding` attribute for details](https://developer.mozilla.org/docs/Web/HTML/Element/img#decoding).
+Você pode sobrescrever o padrão `auto` para imagens não-priority definindo explicitamente o atributo `decoding`. Imagens priority sempre usam `decoding="sync"`.
+[Veja a documentação do atributo `decoding` padrão de imagem para detalhes](https://developer.mozilla.org/docs/Web/HTML/Element/img#decoding).
 
 ```html
-<!-- Default: decoding is 'auto' -->
+<!-- Padrão: decoding é 'auto' -->
 <img ngSrc="gallery/landscape.jpg" width="1200" height="800" />
 
-<!-- Decode the image asynchronously to avoid blocking the main thread.-->
+<!-- Decodificar a imagem de forma assíncrona para evitar bloquear a thread principal. -->
 <img ngSrc="gallery/preview.jpg" width="600" height="400" decoding="async" />
 
-<!-- Priority images automatically use decoding="sync" -->
+<!-- Imagens priority usam automaticamente decoding="sync" -->
 <img ngSrc="awesome.jpg" width="500" height="625" priority />
 
-<!-- Decode immediately (can block) when you need the pixels right away -->
+<!-- Decodificar imediatamente (pode bloquear) quando você precisa dos pixels de imediato -->
 <img ngSrc="hero.jpg" width="1600" height="900" decoding="sync" />
 ```
 
-**Allowed values**
+**Valores permitidos**
 
-- `auto` (default): lets the browser choose the optimal strategy.
-- `async`: decodes the image asynchronously, avoiding main‑thread blocking where possible.
-- `sync`: decodes the image immediately; can block rendering but ensures pixels are ready as soon as the image is available.
+- `auto` (padrão): deixa o browser escolher a estratégia ideal.
+- `async`: decodifica a imagem de forma assíncrona, evitando o bloqueio da thread principal sempre que possível.
+- `sync`: decodifica a imagem imediatamente; pode bloquear a renderização, mas garante que os pixels estejam prontos assim que a imagem estiver disponível.
 
-### Advanced 'sizes' values
+### Valores avançados de 'sizes' {#advanced-sizes-values}
 
-You may want to have images displayed at varying widths on differently-sized screens. A common example of this pattern is a grid- or column-based layout that renders a single column on mobile devices, and two columns on larger devices. You can capture this behavior in the `sizes` attribute, using a "media query" syntax, such as the following:
+Você pode querer exibir imagens em larguras variadas em telas de tamanhos diferentes. Um exemplo comum desse padrão é um layout baseado em grid ou colunas que renderiza uma única coluna em dispositivos móveis e duas colunas em dispositivos maiores. Você pode capturar esse comportamento no atributo `sizes`, usando uma sintaxe de "media query", como a seguinte:
 
 ```html
 <img ngSrc="cat.jpg" width="400" height="200" sizes="(max-width: 768px) 100vw, 50vw" />
 ```
 
-The `sizes` attribute in the above example says "I expect this image to be 100 percent of the screen width on devices under 768px wide. Otherwise, I expect it to be 50 percent of the screen width.
+O atributo `sizes` no exemplo acima diz "Eu espero que esta imagem tenha 100 por cento da largura da tela em dispositivos com menos de 768px de largura. Caso contrário, espero que ela tenha 50 por cento da largura da tela.
 
-For additional information about the `sizes` attribute, see [web.dev](https://web.dev/learn/design/responsive-images/#sizes) or [mdn](https://developer.mozilla.org/docs/Web/API/HTMLImageElement/sizes).
+Para informações adicionais sobre o atributo `sizes`, veja [web.dev](https://web.dev/learn/design/responsive-images/#sizes) ou [mdn](https://developer.mozilla.org/docs/Web/API/HTMLImageElement/sizes).
 
-## Configuring an image loader for `NgOptimizedImage`
+## Configurando um image loader para `NgOptimizedImage` {#configuring-an-image-loader-for-ngoptimizedimage}
 
-A "loader" is a function that generates an [image transformation URL](https://web.dev/image-cdns/#how-image-cdns-use-urls-to-indicate-optimization-options) for a given image file. When appropriate, `NgOptimizedImage` sets the size, format, and image quality transformations for an image.
+Um "loader" é uma função que gera uma [URL de transformação de imagem](https://web.dev/image-cdns/#how-image-cdns-use-urls-to-indicate-optimization-options) para um determinado arquivo de imagem. Quando apropriado, `NgOptimizedImage` define o tamanho, o formato e as transformações de qualidade da imagem.
 
-`NgOptimizedImage` provides both a generic loader that applies no transformations, as well as loaders for various third-party image services. It also supports writing your own custom loader.
+`NgOptimizedImage` fornece tanto um loader genérico que não aplica transformações, quanto loaders para vários serviços de imagem de terceiros. Ele também suporta a escrita do seu próprio loader customizado.
 
-| Loader type                            | Behavior                                                                                                                                                                                                                       |
-| :------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Generic loader                         | The URL returned by the generic loader will always match the value of `src`. In other words, this loader applies no transformations. Sites that use Angular to serve images are the primary intended use case for this loader. |
-| Loaders for third-party image services | The URL returned by the loaders for third-party image services will follow API conventions used by that particular image service.                                                                                              |
-| Custom loaders                         | A custom loader's behavior is defined by its developer. You should use a custom loader if your image service isn't supported by the loaders that come preconfigured with `NgOptimizedImage`.                                   |
+| Tipo de loader                               | Comportamento                                                                                                                                                                                                                                                 |
+| :------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Loader genérico                              | A URL retornada pelo loader genérico sempre corresponderá ao valor de `src`. Em outras palavras, este loader não aplica transformações. Sites que usam Angular para servir imagens são o principal caso de uso pretendido para este loader.             |
+| Loaders para serviços de imagem de terceiros | A URL retornada pelos loaders para serviços de imagem de terceiros seguirá as convenções de API usadas por aquele serviço de imagem específico.                                                                                                              |
+| Loaders customizados                         | O comportamento de um loader customizado é definido pelo seu desenvolvedor. Você deve usar um loader customizado se o seu serviço de imagem não for suportado pelos loaders que vêm pré-configurados com `NgOptimizedImage`.                                 |
 
-Based on the image services commonly used with Angular applications, `NgOptimizedImage` provides loaders preconfigured to work with the following image services:
+Com base nos serviços de imagem comumente usados com aplicações Angular, `NgOptimizedImage` fornece loaders pré-configurados para trabalhar com os seguintes serviços de imagem:
 
-| Image Service             | Angular API               | Documentation                                                               |
+| Serviço de Imagem         | API Angular               | Documentação                                                                |
 | :------------------------ | :------------------------ | :-------------------------------------------------------------------------- |
-| Cloudflare Image Resizing | `provideCloudflareLoader` | [Documentation](https://developers.cloudflare.com/images/image-resizing/)   |
-| Cloudinary                | `provideCloudinaryLoader` | [Documentation](https://cloudinary.com/documentation/resizing_and_cropping) |
-| ImageKit                  | `provideImageKitLoader`   | [Documentation](https://docs.imagekit.io/)                                  |
-| Imgix                     | `provideImgixLoader`      | [Documentation](https://docs.imgix.com/)                                    |
-| Netlify                   | `provideNetlifyLoader`    | [Documentation](https://docs.netlify.com/image-cdn/overview/)               |
+| Cloudflare Image Resizing | `provideCloudflareLoader` | [Documentação](https://developers.cloudflare.com/images/image-resizing/)    |
+| Cloudinary                | `provideCloudinaryLoader` | [Documentação](https://cloudinary.com/documentation/resizing_and_cropping)  |
+| ImageKit                  | `provideImageKitLoader`   | [Documentação](https://docs.imagekit.io/)                                   |
+| Imgix                     | `provideImgixLoader`      | [Documentação](https://docs.imgix.com/)                                     |
+| Netlify                   | `provideNetlifyLoader`    | [Documentação](https://docs.netlify.com/image-cdn/overview/)                |
 
-To use the **generic loader** no additional code changes are necessary. This is the default behavior.
+Para usar o **loader genérico**, nenhuma alteração adicional de código é necessária. Este é o comportamento padrão.
 
-### Built-in Loaders
+### Loaders nativos {#built-in-loaders}
 
-To use an existing loader for a **third-party image service**, add the provider factory for your chosen service to the `providers` array. In the example below, the Imgix loader is used:
+Para usar um loader existente para um **serviço de imagem de terceiros**, adicione a factory do provider do serviço escolhido ao array `providers`. No exemplo abaixo, o loader Imgix é usado:
 
 ```ts
 providers: [
@@ -349,17 +351,17 @@ providers: [
 ],
 ```
 
-The base URL for your image assets should be passed to the provider factory as an argument. For most sites, this base URL should match one of the following patterns:
+A URL base dos seus assets de imagem deve ser passada para a factory do provider como argumento. Para a maioria dos sites, esta URL base deve corresponder a um dos seguintes padrões:
 
 - <https://yoursite.yourcdn.com>
 - <https://subdomain.yoursite.com>
 - <https://subdomain.yourcdn.com/yoursite>
 
-You can learn more about the base URL structure in the docs of a corresponding CDN provider.
+Você pode aprender mais sobre a estrutura da URL base na documentação de um provider de CDN correspondente.
 
-### Custom Loaders
+### Loaders customizados {#custom-loaders}
 
-To use a **custom loader**, provide your loader function as a value for the `IMAGE_LOADER` DI token. In the example below, the custom loader function returns a URL starting with `https://example.com` that includes `src`, `width`, and `height` as URL parameters.
+Para usar um **loader customizado**, forneça sua função de loader como valor do token DI `IMAGE_LOADER`. No exemplo abaixo, a função de loader customizado retorna uma URL começando com `https://example.com` que inclui `src`, `width` e `height` como parâmetros de URL.
 
 ```ts
 providers: [
@@ -372,25 +374,25 @@ providers: [
 ],
 ```
 
-A loader function for the `NgOptimizedImage` directive takes an object with the `ImageLoaderConfig` type (from `@angular/common`) as its argument and returns the absolute URL of the image asset. The `ImageLoaderConfig` object contains the `src` property, and optional `width`, `height`, and `loaderParams` properties.
+Uma função de loader para a directive `NgOptimizedImage` recebe um objeto do tipo `ImageLoaderConfig` (de `@angular/common`) como argumento e retorna a URL absoluta do asset de imagem. O objeto `ImageLoaderConfig` contém a propriedade `src` e as propriedades opcionais `width`, `height` e `loaderParams`.
 
-NOTE: even though the `width` property may not always be present, a custom loader must use it to support requesting images at various widths in order for `ngSrcset` to work properly.
+NOTE: mesmo que a propriedade `width` nem sempre esteja presente, um loader customizado deve usá-la para suportar a solicitação de imagens em várias larguras para que `ngSrcset` funcione corretamente.
 
-### The `loaderParams` Property
+### A propriedade `loaderParams` {#the-loaderparams-property}
 
-There is an additional attribute supported by the `NgOptimizedImage` directive, called `loaderParams`, which is specifically designed to support the use of custom loaders. The `loaderParams` attribute takes an object with any properties as a value, and does not do anything on its own. The data in `loaderParams` is added to the `ImageLoaderConfig` object passed to your custom loader, and can be used to control the behavior of the loader.
+Há um atributo adicional suportado pela directive `NgOptimizedImage`, chamado `loaderParams`, que é especificamente projetado para suportar o uso de loaders customizados. O atributo `loaderParams` recebe um objeto com quaisquer propriedades como valor e não faz nada por conta própria. Os dados em `loaderParams` são adicionados ao objeto `ImageLoaderConfig` passado para o seu loader customizado, e podem ser usados para controlar o comportamento do loader.
 
-A common use for `loaderParams` is controlling advanced image CDN features.
+Um uso comum para `loaderParams` é controlar funcionalidades avançadas de CDN de imagem.
 
-### Using the `transform` property with built-in loaders
+### Usando a propriedade `transform` com loaders nativos {#using-the-transform-property-with-built-in-loaders}
 
-The built-in loaders for Cloudinary, Cloudflare, ImageKit, and Imgix support a special `transform` property within `loaderParams`. This property allows you to apply custom image transformations provided by your CDN.
+Os loaders nativos para Cloudinary, Cloudflare, ImageKit e Imgix suportam uma propriedade especial `transform` dentro de `loaderParams`. Essa propriedade permite aplicar transformações de imagem personalizadas fornecidas pelo seu CDN.
 
-The `transform` property accepts two formats:
+A propriedade `transform` aceita dois formatos:
 
-#### String format
+#### Formato de string {#string-format}
 
-Provide transformations as a comma-separated string using your CDN's transformation syntax:
+Forneça as transformações como uma string separada por vírgulas, usando a sintaxe de transformação do seu CDN:
 
 ```html
 <img
@@ -401,9 +403,9 @@ Provide transformations as a comma-separated string using your CDN's transformat
 />
 ```
 
-#### Object format
+#### Formato de objeto {#object-format}
 
-Provide transformations as an object with key-value pairs.
+Forneça as transformações como um objeto com pares chave-valor.
 
 ```html
 <img
@@ -414,11 +416,11 @@ Provide transformations as an object with key-value pairs.
 />
 ```
 
-NOTE: The `transform` property is not supported by the Netlify loader, as Netlify's image CDN does not provide custom transformation parameters.
+NOTE: A propriedade `transform` não é suportada pelo loader da Netlify, pois o CDN de imagens da Netlify não oferece parâmetros de transformação customizados.
 
-### Example custom loader
+### Exemplo de loader customizado {#example-custom-loader}
 
-The following shows an example of a custom loader function. This example function concatenates `src`, `width`, and `height`, and uses `loaderParams` to control a custom CDN feature for rounded corners:
+A seguir, um exemplo de uma função de loader customizado. Esta função de exemplo concatena `src`, `width` e `height`, e usa `loaderParams` para controlar um recurso customizado de CDN para cantos arredondados:
 
 ```ts
 const myCustomLoader = (config: ImageLoaderConfig) => {
@@ -437,27 +439,27 @@ const myCustomLoader = (config: ImageLoaderConfig) => {
 };
 ```
 
-Note that in the above example, we've invented the 'roundedCorners' property name to control a feature of our custom loader. We could then use this feature when creating an image, as follows:
+Note que, no exemplo acima, inventamos o nome de propriedade 'roundedCorners' para controlar um recurso do nosso loader customizado. Poderíamos então usar esse recurso ao criar uma imagem, da seguinte forma:
 
 ```html
 <img ngSrc="profile.jpg" width="300" height="300" [loaderParams]="{roundedCorners: true}" />
 ```
 
-## Frequently Asked Questions
+## Perguntas frequentes {#frequently-asked-questions}
 
-### Does NgOptimizedImage support the `background-image` css property?
+### O NgOptimizedImage suporta a propriedade css `background-image`? {#does-ngoptimizedimage-support-the-background-image-css-property}
 
-The NgOptimizedImage does not directly support the `background-image` css property, but it is designed to easily accommodate the use case of having an image as the background of another element.
+O NgOptimizedImage não suporta diretamente a propriedade css `background-image`, mas é projetado para acomodar facilmente o caso de uso de ter uma imagem como background de outro elemento.
 
-For a step-by-step process for migration from `background-image` to `NgOptimizedImage`, see the [How to migrate your background image](#how-to-migrate-your-background-image) section above.
+Para um processo passo a passo de migração de `background-image` para `NgOptimizedImage`, veja a seção [Como migrar sua imagem de background](#how-to-migrate-your-background-image) acima.
 
-### Why can't I use `src` with `NgOptimizedImage`?
+### Por que não posso usar `src` com `NgOptimizedImage`? {#why-cant-i-use-src-with-ngoptimizedimage}
 
-The `ngSrc` attribute was chosen as the trigger for NgOptimizedImage due to technical considerations around how images are loaded by the browser. NgOptimizedImage makes programmatic changes to the `loading` attribute -- if the browser sees the `src` attribute before those changes are made, it will begin eagerly downloading the image file, and the loading changes will be ignored.
+O atributo `ngSrc` foi escolhido como gatilho para o NgOptimizedImage devido a considerações técnicas sobre como imagens são carregadas pelo browser. O NgOptimizedImage faz mudanças programáticas no atributo `loading` -- se o browser vir o atributo `src` antes que essas mudanças sejam feitas, ele começará a baixar a imagem avidamente, e as mudanças de carregamento serão ignoradas.
 
-### Why is a preconnect element not being generated for my image domain?
+### Por que um elemento preconnect não está sendo gerado para meu domínio de imagem? {#why-is-a-preconnect-element-not-being-generated-for-my-image-domain}
 
-Preconnect generation is performed based on static analysis of your application. That means that the image domain must be directly included in the loader parameter, as in the following example:
+A geração de preconnect é realizada com base em análise estática da sua aplicação. Isso significa que o domínio da imagem deve estar diretamente incluído no parâmetro do loader, como no seguinte exemplo:
 
 ```ts
 providers: [
@@ -465,34 +467,34 @@ providers: [
 ],
 ```
 
-If you use a variable to pass the domain string to the loader, or you're not using a loader, the static analysis will not be able to identify the domain, and no preconnect link will be generated. In this case you should manually add a preconnect link to the document head, as [described above](#add-resource-hints).
+Se você usar uma variável para passar a string de domínio para o loader, ou não estiver usando um loader, a análise estática não será capaz de identificar o domínio, e nenhum link preconnect será gerado. Neste caso, você deve adicionar manualmente um link preconnect ao head do documento, como [descrito acima](#add-resource-hints).
 
-### Can I use two different image domains in the same page?
+### Posso usar dois domínios de imagem diferentes na mesma página? {#can-i-use-two-different-image-domains-in-the-same-page}
 
-The [image loaders](#configuring-an-image-loader-for-ngoptimizedimage) provider pattern is designed to be as simple as possible for the common use case of having only a single image CDN used within a component. However, it's still very possible to manage multiple image CDNs using a single provider.
+O padrão de provider de [image loaders](#configuring-an-image-loader-for-ngoptimizedimage) é projetado para ser o mais simples possível para o caso de uso comum de ter apenas uma única CDN de imagem usada dentro de um component. No entanto, ainda é totalmente possível gerenciar múltiplas CDNs de imagem usando um único provider.
 
-To do this, we recommend writing a [custom image loader](#custom-loaders) which uses the [`loaderParams` property](#the-loaderparams-property) to pass a flag that specifies which image CDN should be used, and then invokes the appropriate loader based on that flag.
+Para isso, recomendamos escrever um [loader de imagem customizado](#custom-loaders) que use a [propriedade `loaderParams`](#the-loaderparams-property) para passar uma flag que especifica qual CDN de imagem deve ser usada, e então invoque o loader apropriado com base nessa flag.
 
-### Can you add a new built-in loader for my preferred CDN?
+### Vocês podem adicionar um novo loader nativo para minha CDN preferida? {#can-you-add-a-new-built-in-loader-for-my-preferred-cdn}
 
-For maintenance reasons, we don't currently plan to support additional built-in loaders in the Angular repository. Instead, we encourage developers to publish any additional image loaders as third-party packages.
+Por razões de manutenção, atualmente não planejamos suportar loaders nativos adicionais no repositório do Angular. Em vez disso, encorajamos os desenvolvedores a publicar quaisquer loaders de imagem adicionais como pacotes de terceiros.
 
-### Can I use this with the `<picture>` tag
+### Posso usar isso com a tag `<picture>` {#can-i-use-this-with-the-picture-tag}
 
-No, but this is on our roadmap, so stay tuned.
+Não, mas isso está no nosso roadmap, então fique ligado.
 
-If you're waiting on this feature, please upvote the GitHub issue [here](https://github.com/angular/angular/issues/56594).
+Se você estiver esperando por essa funcionalidade, por favor vote positivamente na issue do GitHub [aqui](https://github.com/angular/angular/issues/56594).
 
-### How do I find my LCP image with Chrome DevTools?
+### Como encontro minha imagem LCP com o Chrome DevTools? {#how-do-i-find-my-lcp-image-with-chrome-devtools}
 
-1. Using the performance tab of the Chrome DevTools, click on the "start profiling and reload page" button on the top left. It looks like a page refresh icon.
+1. Usando a aba performance do Chrome DevTools, clique no botão "start profiling and reload page" no canto superior esquerdo. Ele se parece com um ícone de atualização de página.
 
-2. This will trigger a profiling snapshot of your Angular application.
+2. Isso acionará um snapshot de profiling da sua aplicação Angular.
 
-3. Once the profiling result is available, select "LCP" in the timings section.
+3. Quando o resultado do profiling estiver disponível, selecione "LCP" na seção de timings.
 
-4. A summary entry should appear in the panel at the bottom. You can find the LCP element in the row for "related node". Clicking on it will reveal the element in the Elements panel.
+4. Uma entrada de resumo deve aparecer no painel na parte inferior. Você pode encontrar o elemento LCP na linha de "related node". Clicar nele revelará o elemento no painel Elements.
 
-<img alt="LCP in the Chrome DevTools" src="assets/images/guide/image-optimization/devtools-lcp.png">
+<img alt="LCP no Chrome DevTools" src="assets/images/guide/image-optimization/devtools-lcp.png">
 
-NOTE: This only identifies the LCP element within the viewport of the page you are testing. It is also recommended to use mobile emulation to identify the LCP element for smaller screens.
+NOTE: Isso apenas identifica o elemento LCP dentro do viewport da página que você está testando. Também é recomendado usar emulação mobile para identificar o elemento LCP em telas menores.

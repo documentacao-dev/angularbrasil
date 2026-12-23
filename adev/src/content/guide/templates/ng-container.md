@@ -1,9 +1,10 @@
-# Grouping elements with ng-container
+<!-- ia-translate: true -->
+# Agrupando elementos com ng-container
 
-`<ng-container>` is a special element in Angular that groups multiple elements together or marks a location in a template without rendering a real element in the DOM.
+`<ng-container>` é um elemento especial do Angular que agrupa vários elementos juntos ou marca uma localização em um template sem renderizar um elemento real no DOM.
 
 ```angular-html
-<!-- Component template -->
+<!-- Template do component -->
 <section>
   <ng-container>
     <h3>User bio</h3>
@@ -13,24 +14,24 @@
 ```
 
 ```angular-html
-<!-- Rendered DOM -->
+<!-- DOM renderizado -->
 <section>
   <h3>User bio</h3>
   <p>Here's some info about the user</p>
 </section>
 ```
 
-You can apply directives to `<ng-container>` to add behaviors or configuration to a part of your template.
+Você pode aplicar directives ao `<ng-container>` para adicionar comportamentos ou configurações a uma parte do seu template.
 
-Angular ignores class bindings, style bindings, DOM event listeners, and static attributes applied to `<ng-container>`, including those applied via directive. Attribute bindings cause errors, and property bindings only work for directive inputs.
+O Angular ignora class bindings, style bindings, event listeners do DOM e atributos estáticos aplicados ao `<ng-container>`, inclusive os aplicados por meio de directives. Attribute bindings causam erros, e property bindings funcionam apenas para inputs de directives.
 
-## Using `<ng-container>` to display dynamic contents
+## Usando `<ng-container>` para exibir conteúdo dinâmico {#using-ng-container-to-display-dynamic-contents}
 
-`<ng-container>` can act as a placeholder for rendering dynamic content.
+`<ng-container>` pode atuar como um placeholder para renderizar conteúdo dinâmico.
 
-### Rendering components
+### Renderizando components {#rendering-components}
 
-You can use Angular's built-in `NgComponentOutlet` directive to dynamically render a component to the location of the `<ng-container>`.
+Você pode usar a directive built-in do Angular `NgComponentOutlet` para renderizar dinamicamente um component na localização do `<ng-container>`.
 
 ```angular-ts
 @Component({
@@ -45,11 +46,11 @@ export class UserProfile {
 }
 ```
 
-In the example above, the `NgComponentOutlet` directive dynamically renders either `AdminProfile` or `BasicUserProfile` in the location of the `<ng-container>` element.
+No exemplo acima, a directive `NgComponentOutlet` renderiza dinamicamente `AdminProfile` ou `BasicUserProfile` na localização do elemento `<ng-container>`.
 
-### Rendering template fragments
+### Renderizando fragmentos de template {#rendering-template-fragments}
 
-You can use Angular's built-in `NgTemplateOutlet` directive to dynamically render a template fragment to the location of the `<ng-container>`.
+Você pode usar a directive built-in do Angular `NgTemplateOutlet` para renderizar dinamicamente um fragmento de template na localização do `<ng-container>`.
 
 ```angular-ts
 @Component({
@@ -69,13 +70,13 @@ export class UserProfile {
 }
 ```
 
-In the example above, the `ngTemplateOutlet` directive dynamically renders one of two template fragments in the location of the `<ng-container>` element.
+No exemplo acima, a directive `ngTemplateOutlet` renderiza dinamicamente um dos dois fragmentos de template na localização do elemento `<ng-container>`.
 
-For more information regarding `NgTemplateOutlet`, see the [NgTemplateOutlet API documentation page](/api/common/NgTemplateOutlet).
+Para mais informações sobre `NgTemplateOutlet`, consulte a [página de documentação da API do NgTemplateOutlet](/api/common/NgTemplateOutlet).
 
-## Using `<ng-container>` with structural directives
+## Usando `<ng-container>` com structural directives {#using-ng-container-with-structural-directives}
 
-You can also apply structural directives to `<ng-container>` elements. Common examples of this include `ngIf` and `ngFor`.
+Você também pode aplicar structural directives a elementos `<ng-container>`. Exemplos comuns são `ngIf` e `ngFor`.
 
 ```angular-html
 <ng-container *ngIf="permissions == 'admin'">
@@ -89,18 +90,18 @@ You can also apply structural directives to `<ng-container>` elements. Common ex
 </ng-container>
 ```
 
-## Using `<ng-container>` for injection
+## Usando `<ng-container>` para injeção {#using-ng-container-for-injection}
 
-See the [Dependency Injection guide](/guide/di) for more information on Angular's dependency injection system.
+Consulte o [guia de Dependency Injection](/guide/di) para mais informações sobre o sistema de injeção de dependência do Angular.
 
-When you apply a directive to `<ng-container>`, descendant elements can inject the directive or anything that the directive provides. Use this when you want to declaratively provide a value to a specific part of your template.
+Quando você aplica uma directive a um `<ng-container>`, elementos descendentes podem injetar a directive ou qualquer coisa que ela forneça. Use isso quando quiser fornecer declarativamente um valor a uma parte específica do seu template.
 
 ```angular-ts
 @Directive({
   selector: '[theme]',
 })
 export class Theme {
-  // Create an input that accepts 'light' or 'dark', defaulting to 'light'.
+  // Cria um input que aceita 'light' ou 'dark', com 'light' como padrão.
   mode = input<'light' | 'dark'>('light');
 }
 ```
@@ -112,4 +113,4 @@ export class Theme {
 </ng-container>
 ```
 
-In the example above, the `ProfilePic` and `UserBio` components can inject the `Theme` directive and apply styles based on its `mode`.
+No exemplo acima, os components `ProfilePic` e `UserBio` podem injetar a directive `Theme` e aplicar estilos com base no seu `mode`.
