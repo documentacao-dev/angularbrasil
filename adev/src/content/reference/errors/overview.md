@@ -27,14 +27,14 @@
 | `NG0505`  | [Sem informação de hidratação na resposta do servidor](errors/NG0505)                      |
 | `NG0506`  | [NgZone permanece instável](errors/NG0506)                                                  |
 | `NG0507`  | [Conteúdo HTML foi alterado após SSR](errors/NG0507)                                        |
-| `NG0509`  | [Node Ausente no Caminho da Hidratação](errors/NG0509)                              |
+| `NG0509`  | [Nó Ausente no Caminho da Hidratação](errors/NG0509)                                |
 | `NG0512`  | [Texto Ausente na Hidratação](errors/NG0512)                                        |
 | `NG0600`  | [Escrita de signal em contexto não permitido](errors/NG0600)                                |
 | `NG0602`  | [Chamada de função não permitida dentro de contexto reativo](errors/NG0602)                 |
 | `NG0750`  | [Dependências de @defer falharam ao carregar](errors/NG0750)                                |
 | `NG0751`  | [Comportamento de @defer quando HMR está habilitado](errors/NG0751)                         |
 | `NG0904`  | [Valor não seguro usado em um contexto de URL de recurso](errors/NG0904)                    |
-| `NG0910`  | [Bindings inseguros em um elemento iframe](errors/NG0910)                                  |
+| `NG0910`  | [Bindings inseguros em um elemento](errors/NG0910)                                         |
 | `NG0912`  | [Colisão na geração de ID do component](errors/NG0912)                                     |
 | `NG0913`  | [Avisos de desempenho em tempo de execução](errors/NG0913)                                  |
 | `NG0919`  | [Dependência Circular Detectada](errors/NG0919)                                             |
@@ -48,12 +48,16 @@
 | `NG01055` | [Controle ausente para `formControlName`](errors/NG01055)                                   |
 | `NG01101` | [Tipo de Retorno de Async Validator Incorreto](errors/NG01101)                             |
 | `NG01203` | [Value accessor ausente](errors/NG01203)                                                   |
+| `NG01354` | [NgModel em component filho não consegue alcançar o formulário pai](errors/NG01354) |
 | `NG01902` | [Campo órfão em signal forms](errors/NG01902)                                              |
+| `NG01904` | [Campo de array órfão em signal forms](errors/NG01904) |
 | `NG02200` | [Iterable Differ Ausente](errors/NG02200)                                                  |
 | `NG02800` | [Suporte a JSONP na configuração do HttpClient](errors/NG02800)                            |
 | `NG02802` | [Headers não transferidos pelo HttpTransferCache](errors/NG02802)                          |
 | `NG02825` | [Corpo da resposta fetch excede o limite configurado](errors/NG02825)                      |
 | `NG05000` | [Hidratação com instância não suportada de Zone.js.](errors/NG05000)                       |
+| `NG05101` | [Nenhum plugin de gerenciador de eventos encontrado para o evento](errors/NG05101) |
+| `NG05102` | [Alvo de evento não suportado](errors/NG05102) |
 | `NG05104` | [Elemento raiz não foi encontrado.](errors/NG05104)                                        |
 | `NG05106` | [Nó de referência de inserção não encontrado](errors/NG05106)                              |
 | `NG05201` | [URL de recurso não segura passada ao DomSanitizer](errors/NG05201)                        |

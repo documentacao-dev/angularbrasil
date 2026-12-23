@@ -101,13 +101,13 @@ Quando você aplica uma directive a um `<ng-container>`, elementos descendentes 
   selector: '[theme]',
 })
 export class Theme {
-  // Cria um input que aceita 'light' ou 'dark`, com 'light' como padrão.
+  // Cria um input que aceita 'light' ou 'dark', com 'light' como padrão.
   mode = input<'light' | 'dark'>('light');
 }
 ```
 
 ```angular-html
-<ng-container theme="dark">
+<ng-container theme mode="dark">
   <profile-pic />
   <user-bio />
 </ng-container>

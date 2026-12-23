@@ -9,7 +9,7 @@ NOTE: Este guia trata do tratamento de erros no nível da route. Para capturar e
 
 ## O que são error boundaries do router? {#what-are-router-error-boundaries}
 
-Os error boundaries do router oferecem tratamento declarativo de erros no nível do outlet de route. Quando um component dentro de uma route lança um erro, como uma referência de recurso de rede que falhou, uma referência nula inesperada em um template ou um erro durante a injeção de dependência, o Angular Router captura o erro e exibe um component de fallback dedicado (`errorComponent`) no lugar da view que falhou.
+Os error boundaries do router oferecem tratamento declarativo de erros no nível do outlet de route. Quando um component dentro de uma route lança um erro, como um recurso de rede que falhou, uma referência nula inesperada em um template ou um erro durante a injeção de dependência, o Angular Router captura o erro e exibe um component de fallback dedicado (`errorComponent`) no lugar da view que falhou.
 
 Outlets irmãos, components de layout pai e cabeçalhos de navegação global continuam totalmente interativos e intactos.
 
@@ -139,7 +139,7 @@ import {Router, RedirectCommand} from '@angular/router';
 
 @Component({
   selector: 'app-user-profile',
-  template: `...`,
+  template: `<p>Name: {{ userData.value()?.name }}</p>`,
 })
 export class UserProfile {
   private router = inject(Router);
@@ -148,7 +148,7 @@ export class UserProfile {
     loader: async () => {
       const response = await fetch('/api/user');
       if (response.status === 401) {
-        // Redireciona automaticamente para /login quando não autorizado
+        // Redireciona para /login quando o template lê `userData.value()`
         throw new RedirectCommand(this.router.parseUrl('/login'));
       }
       return response.json();
@@ -156,6 +156,8 @@ export class UserProfile {
   });
 }
 ```
+
+Um `resource()` de component guarda o erro do loader e o lança quando `value()` é lido, então o redirecionamento só acontece se o template ler o valor. Checar `hasValue()` antes impede o redirecionamento, porque ele retorna `false` para um resource que falhou.
 
 Quando um `RedirectCommand` é lançado:
 
@@ -168,8 +170,8 @@ NOTE: Se um `RedirectCommand` for lançado e nenhum `errorComponent` estiver con
 
 Vale entender a diferença entre **erros da camada de view** e **erros do pipeline de navegação**:
 
-- **Erros da camada de view (error boundaries)**: acontecem dentro de construtores de components, injeção de dependência, hooks do ciclo de vida (`ngOnInit`), expressões de template e loaders de `resource()` de components. Eles são capturados pelo `RouterOutlet`, que exibe o `errorComponent`.
-- **Erros do pipeline de navegação (`NavigationError`)**: acontecem antes da ativação da route, como falhas em guards `canActivate` / `canMatch` ou em funções `resolve` de dados da route. Eles interrompem a transição de navegação antes de chegar ao outlet e podem ser customizados com `withNavigationErrorHandler`.
+- **Erros da camada de view (error boundaries)**: acontecem dentro de construtores de components, injeção de dependência, hooks do ciclo de vida (`ngOnInit`), expressões de template, incluindo a leitura de `value()` de um `resource()` que falhou. Eles são capturados pelo `RouterOutlet`, que exibe o `errorComponent`.
+- **Erros do pipeline de navegação (`NavigationError`)**: acontecem antes da ativação da route, como guards `canActivate` / `canMatch` que falham ou funções `resolve` de dados da route. Eles interrompem a transição de navegação antes de chegar ao outlet e podem ser personalizados com `withNavigationErrorHandler`.
 
 NOTE: Quando um error boundary exibe um `errorComponent`, os guards `canDeactivate` configurados para essa route são executados ao sair dela. O guard recebe a instância ativa do `errorComponent` como parâmetro `component`. Se o seu guard acessar propriedades ou métodos específicos de um component, verifique o tipo do component ou trate a instância do component de erro com segurança.
 
@@ -179,5 +181,5 @@ NOTE: Quando um error boundary exibe um `errorComponent`, os guards `canDeactiva
   <docs-pill href="/guide/templates/error-boundaries" title="Error boundaries em templates"/>
   <docs-pill href="/guide/routing/show-routes-with-outlets" title="Mostrando rotas com outlets"/>
   <docs-pill href="/guide/routing/redirecting-routes" title="Redirecionando rotas"/>
-  <docs-pill href="/guide/routing/data-fetching-with-resources" title="Busca de dados com recursos"/>
+  <docs-pill href="/guide/routing/data-fetching-with-resources" title="Busca de dados com resources"/>
 </docs-pill-row>

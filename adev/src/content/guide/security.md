@@ -11,7 +11,13 @@ Para mais informações sobre os ataques e as mitigações descritas abaixo, con
 
 <docs-callout title="Reportando vulnerabilidades">
 
-O Angular faz parte do [Open Source Software Vulnerability Reward Program](https://bughunters.google.com/about/rules/6521337925468160/google-open-source-software-vulnerability-reward-program-rules) do Google. Para vulnerabilidades no Angular, envie seu relatório em [https://bughunters.google.com](https://bughunters.google.com/report).
+Para relatar uma vulnerabilidade de segurança no Angular, use o GitHub Private Vulnerability Reporting no repositório relevante, para que as correções e os advisories possam ser coordenados antes da divulgação pública. Não abra issues nem pull requests públicos para vulnerabilidades de segurança.
+
+- Framework Angular (`angular/angular`): [Relate uma vulnerabilidade](https://github.com/angular/angular/security/advisories/new) ([política de segurança](https://github.com/angular/angular/blob/main/SECURITY.md))
+- Angular CLI e `@angular/ssr` (`angular/angular-cli`): [Relate uma vulnerabilidade](https://github.com/angular/angular-cli/security/advisories/new) ([política de segurança](https://github.com/angular/angular-cli/blob/main/SECURITY.md))
+- Angular Material, CDK e Aria (`angular/components`): [Relate uma vulnerabilidade](https://github.com/angular/components/security/advisories/new) ([política de segurança](https://github.com/angular/components/blob/main/SECURITY.md))
+
+O [Open Source Software Vulnerability Reward Program](https://bughunters.google.com/about/rules/open-source/google-open-source-software-vulnerability-reward-program-rules) do Google está atualmente pausado para vulnerabilidades de produtos, mas relatórios de vulnerabilidades na cadeia de suprimentos ainda podem ser enviados [aqui](https://bughunters.google.com/report).
 
 Para mais informações sobre como o Google trata questões de segurança, consulte a [filosofia de segurança do Google](https://www.google.com/about/appsecurity).
 
@@ -181,7 +187,7 @@ Para manter a integridade de uso único de um nonce, ele idealmente deve ser ger
 
 </docs-callout>
 
-NOTE: Se você quiser [fazer inline do CSS crítico](/tools/cli/build#critical-css-inlining) da sua aplicação, não pode usar o token `CSP_NONCE` e deve preferir a opção `security.autoCsp` na [configuração do workspace](reference/configs/workspace-config#extra-build-and-test-options) ou definir o atributo `ngCspNonce` no elemento raiz da aplicação.
+NOTE: Se você quiser [fazer inline do CSS crítico](/tools/cli/build#critical-css-inlining) da sua aplicação, não pode usar o token `CSP_NONCE`. Defina o atributo `ngCspNonce` no elemento raiz da aplicação, usando o mesmo nonce em `style-src` e em `script-src`, ou consulte [Hospedagem estática sem nonces por resposta](#static-hosting-without-per-response-nonces) se não puder gerar nonces por requisição (`security.autoCsp` só gera hashes de scripts inline, não de estilos).
 
 Se você não puder gerar nonces no seu projeto, pode permitir estilos inline adicionando `'unsafe-inline'` à seção `style-src` do header CSP.
 
@@ -356,7 +362,7 @@ O código malicioso em `evil.com` não consegue.
 
 O `HttpClient` oferece suporte a um [mecanismo comum](https://en.wikipedia.org/wiki/Cross-site_request_forgery#Cookie-to-header_token) usado para prevenir ataques XSRF. Ao executar requisições HTTP, um interceptor lê um token de um cookie, por padrão `XSRF-TOKEN`, e o define como um header HTTP, `X-XSRF-TOKEN`. Como apenas código executado no seu domínio pode ler o cookie, o backend pode ter certeza de que a requisição HTTP veio da sua aplicação cliente, e não de um atacante.
 
-Por padrão, um interceptor envia esse header em todas as requisições que alteram estado (como `POST`) para URLs relativas e de mesma origem, mas não em requisições `GET` ou `HEAD`.
+Por padrão, um interceptor envia esse header em todas as requisições que alteram estado (como `POST`) para URLs relativas e de mesma origem, mas não em requisições `GET`, `HEAD` ou `QUERY`.
 
 <docs-callout helpful title="Por que não proteger requisições GET?">
 A proteção CSRF só é necessária para requisições que podem alterar estado no backend. Por natureza, ataques CSRF cruzam limites de domínio, e a [política de mesma origem](https://developer.mozilla.org/docs/Web/Security/Same-origin_policy) da web impedirá que uma página atacante recupere os resultados de requisições `GET` autenticadas.
@@ -483,7 +489,7 @@ export NG_ALLOWED_HOSTS="example.com,*.trusted-example.com"
 
 #### Restringindo portas {#restricting-ports}
 
-Omitir a porta em uma entrada de `allowedHosts` permite requisições em qualquer porta para aquele host. Para restringir as requisições a portas específicas, acrescente `:porta` a uma entrada:
+Omitir a porta em uma entrada de `allowedHosts` permite requisições em qualquer porta para aquele host. Para restringir as requisições a portas específicas, acrescente `:port` a uma entrada:
 
 - `example.com:443`: Permite `example.com` apenas na porta `443` (incluindo requisições padrão `https://example.com`).
 - `*.example.com:8443`: Permite qualquer subdomínio de `example.com` apenas na porta `8443`.

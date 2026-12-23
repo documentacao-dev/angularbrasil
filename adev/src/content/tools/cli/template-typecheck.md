@@ -22,7 +22,7 @@ O compilador não verifica se o valor de `user.address.city` é atribuível ao i
 
 O compilador também tem algumas limitações importantes neste modo:
 
-- Importante: ele não verifica as views embarcadas, como `@if`, `@for`, `*ngIf`, `*ngFor` ou outras views embarcadas de `<ng-template>`.
+- Mais importante, ele não verifica as views embarcadas, como `@if`, `@for`, `*ngIf`, `*ngFor` ou outras views embarcadas de `<ng-template>`.
 - Ele não descobre os tipos de `#refs`, os resultados de pipes nem o tipo de `$event` nos event bindings.
 
 Em muitos casos, essas coisas acabam com o tipo `any`, o que pode fazer com que partes subsequentes da expressão não sejam verificadas.
@@ -79,7 +79,7 @@ Também podem ocorrer falsos positivos quando os tipos de uma biblioteca Angular
 
 - Quando os tipos de uma biblioteca estão errados ou incompletos \(por exemplo, faltando `null | undefined` se a biblioteca não foi escrita pensando em `strictNullChecks`\)
 - Quando os tipos de input de uma biblioteca são restritivos demais e a biblioteca não adicionou metadados apropriados para que o Angular identifique isso.
-  Isso geralmente acontece com inputs booleanos desabilitados ou outros inputs booleanos comuns usados como atributos, por exemplo, `<input disabled>`.
+  Isso geralmente acontece com `disabled` ou outros inputs booleanos comuns usados como atributos, por exemplo, `<input disabled>`.
 
 - Ao usar `$event.target` em eventos DOM \(por causa da possibilidade de propagação de eventos, `$event.target` nos tipos do DOM não tem o tipo que você pode esperar\)
 
@@ -110,6 +110,7 @@ Outras opções (independentes de `strictTemplates`):
 | :--------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `strictInputAccessModifiers` | Se modificadores de acesso como `private`/`protected`/`readonly` são respeitados ao atribuir uma expressão de binding a um `@Input()` ou `input()`. Se desabilitado, os modificadores de acesso do input são ignorados; apenas o tipo é verificado. Observação: essa verificação se aplica apenas a inputs, não a outputs.                                                                                                                                                                                                                                                                                                                         |
 | `strictUnclaimedEventNames`  | Se os event bindings cujo nome não corresponde nem a um output de uma directive aplicada ao elemento nem a um evento DOM nativo conhecido \(os descritos por `GlobalEventHandlersEventMap` do TypeScript, comparados sem diferenciar maiúsculas de minúsculas\) devem ser reportados, o que geralmente indica um nome de output digitado errado. Apenas nomes em camelCase de um único identificador são verificados; nomes separados por hífen \(por exemplo, `my-event`\), que eventos customizados disparados por descendentes costumam usar, são isentos, assim como elementos sem component correspondente quando `CUSTOM_ELEMENTS_SCHEMA` está em uso. Esta opção é `false` por padrão, mesmo com `strictTemplates` definido como `true`. |
+| `strictUnknownElements`      | Se um elemento desconhecido, como um component que está faltando em `imports`, deve ser reportado mesmo quando uma directive de atributo corresponde a ele. Se desabilitado, um elemento correspondido por qualquer directive é considerado conhecido, então `<app-uploader appTooltip>` não é reportado. Esta opção é `false` por padrão, mesmo com `strictTemplates` definido como `true`. |
 
 Se você ainda tiver problemas depois de solucionar com essas flags, a opção de último recurso é voltar ao modo básico desabilitando `strictTemplates`.
 

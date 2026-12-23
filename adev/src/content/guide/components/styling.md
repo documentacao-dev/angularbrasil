@@ -47,7 +47,7 @@ export class ProfilePhoto { }
 
 ### ViewEncapsulation.Emulated
 
-Por padrão, o Angular usa encapsulation emulado, para que os estilos de um component se apliquem apenas aos elementos definidos no template desse component. Nesse modo, o framework gera um atributo HTML único para cada instância do component, adiciona esse atributo aos elementos do template do component e insere esse atributo nos seletores CSS definidos nos estilos do component.
+Por padrão, o Angular usa encapsulation emulado, para que os estilos de um component se apliquem apenas aos elementos definidos no template desse component. Nesse modo, o framework gera um atributo HTML único para cada definição do component, adiciona esse atributo aos elementos do template do component e insere esse atributo nos seletores CSS definidos nos estilos do component.
 
 Esse modo garante que os estilos de um component não vazem e afetem outros components. No entanto, estilos globais definidos fora de um component ainda podem afetar elementos dentro de um component com encapsulation emulado.
 
@@ -102,7 +102,7 @@ O Angular não suporta bindings dentro de elementos de estilo.
 
 ## Referenciando arquivos de estilo externos {#referencing-external-style-files}
 
-Templates de components podem usar [o elemento `<link>`](https://developer.mozilla.org/docs/Web/HTML/Element/link) para referenciar arquivos CSS. Além disso, seu CSS pode usar [a at-rule `@import`](https://developer.mozilla.org/docs/Web/CSS/@import) para referenciar arquivos CSS. O Angular trata essas referências como estilos _externos_. Estilos externos não são afetados pelo encapsulation emulado.
+Seu CSS pode usar [a at-rule `@import`](https://developer.mozilla.org/docs/Web/CSS/@import) para referenciar arquivos CSS. O Angular trata essas referências como estilos _externos_. Estilos externos não são afetados pelo encapsulation emulado.
 
 ## Namespacing de propriedades customizadas CSS {#namespacing-css-custom-properties}
 
@@ -154,7 +154,7 @@ Escreva dois hífens depois de `global`. Um único hífen, como em `--global-bra
 
 ### Usando propriedades com namespace no TypeScript {#using-namespaced-properties-in-typescript}
 
-Prefira um binding de estilo como `[style.--primary-color]`, que o Angular aplica o namespace por você. Quando você usa uma API do DOM, passe o nome que você escreveu nos seus estilos para [`CssVarNamespacer`](api/platform-browser/CssVarNamespacer), incluindo os `--` iniciais:
+Prefira um binding de estilo como `[style.--primary-color]`, no qual o Angular aplica o namespace por você. Quando você usa uma API do DOM, passe o nome que você escreveu nos seus estilos para [`CssVarNamespacer`](api/platform-browser/CssVarNamespacer), incluindo os `--` iniciais:
 
 ```angular-ts {header: "profile-photo.ts"}
 import {Component, ElementRef, inject} from '@angular/core';

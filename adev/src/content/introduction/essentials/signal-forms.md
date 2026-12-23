@@ -25,7 +25,7 @@ const loginModel = signal<LoginData>({
 
 ### 2. Passe o modelo de formulário para `form()` para criar um `FieldTree` {#2-pass-the-form-model-to-form-to-create-a-fieldtree}
 
-Em seguida, você passa o modelo de formulário para a função `form()` para criar uma **field tree**, uma estrutura de objeto que espelha o formato do seu modelo e permite acessar os campos com notação de ponto:
+Em seguida, você passa o modelo de formulário para a função `form()` para criar uma **field tree**, uma estrutura de objeto que espelha o formato do seu modelo e permite acessar os campos com notação de ponto.
 
 Tanto o objeto raiz do formulário quanto as suas propriedades aninhadas são nós `FieldTree`:
 
@@ -111,7 +111,7 @@ Inputs de texto funcionam com vários atributos `type` e também com textareas:
 
 #### Números {#numbers}
 
-Inputs numéricos convertem automaticamente entre strings e números:
+Inputs numéricos convertem automaticamente entre strings e números. Limpar o input define o valor como `null`, então use `number | null` para o tipo do campo:
 
 ```html
 <!-- Number - automatically converts to number type -->
@@ -120,7 +120,7 @@ Inputs numéricos convertem automaticamente entre strings e números:
 
 #### Data e hora {#date-and-time}
 
-Inputs de data armazenam valores como strings `YYYY-MM-DD`, e inputs de hora usam o formato `HH:mm`:
+Quando o valor do campo é uma string, inputs de data usam o formato `YYYY-MM-DD` e inputs de hora usam o formato `HH:mm`:
 
 ```html
 <!-- Date and time - stores as ISO format strings -->
@@ -128,11 +128,7 @@ Inputs de data armazenam valores como strings `YYYY-MM-DD`, e inputs de hora usa
 <input type="time" [formField]="form.eventTime" />
 ```
 
-Se você precisar converter strings de data em objetos Date, pode fazer isso passando o valor do campo para `Date()`:
-
-```ts
-const dateObject = new Date(form.eventDate().value());
-```
+Para trabalhar com objetos `Date`, use `Date | null` como tipo do campo. Os inputs de data e hora passam a ler e gravar objetos `Date` diretamente, e limpar o input define o valor como `null`.
 
 #### Texto multilinha {#multiline-text}
 

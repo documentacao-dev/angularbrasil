@@ -16,7 +16,7 @@ planos de `plan/`, que ficam como histórico.
 
 ## Progresso
 
-- Páginas traduzidas: **399 / 399** (100.0%)
+- Páginas traduzidas: **400 / 400** (100.0%)
 - Linhas pendentes (aprox.): 0
 
 | Seção | Traduzidas | Total |
@@ -58,7 +58,7 @@ planos de `plan/`, que ficam como histórico.
 | `tutorials/learn-angular` | 25 | 25 |
 | `tutorials/signal-forms` | 7 | 7 |
 | `tutorials/signals` | 12 | 12 |
-| `reference/errors` | 69 | 69 |
+| `reference/errors` | 70 | 70 |
 | `reference/extended-diagnostics` | 19 | 19 |
 
 ## Páginas por seção
@@ -128,9 +128,9 @@ planos de `plan/`, que ficam como histórico.
 - [x] `guide/drag-drop.md` (366 linhas)
 - [x] `guide/elements.md` (169 linhas)
 - [x] `guide/hydration.md` (250 linhas)
-- [x] `guide/image-optimization.md` (487 linhas)
+- [x] `guide/image-optimization.md` (500 linhas)
 - [x] `guide/incremental-hydration.md` (218 linhas)
-- [x] `guide/security.md` (529 linhas)
+- [x] `guide/security.md` (535 linhas)
 - [x] `guide/ssr.md` (704 linhas)
 - [x] `guide/tailwind.md` (96 linhas)
 - [x] `guide/zoneless.md` (179 linhas)
@@ -206,11 +206,11 @@ planos de `plan/`, que ficam como histórico.
 - [x] `guide/forms/signals/comparison.md` (161 linhas)
 - [x] `guide/forms/signals/cross-field-logic.md` (242 linhas)
 - [x] `guide/forms/signals/custom-controls.md` (556 linhas)
-- [x] `guide/forms/signals/designing-your-form-model.md` (430 linhas)
+- [x] `guide/forms/signals/designing-your-form-model.md` (429 linhas)
 - [x] `guide/forms/signals/dynamic-forms-with-json.md` (484 linhas)
 - [x] `guide/forms/signals/field-metadata.md` (399 linhas)
 - [x] `guide/forms/signals/field-state-management.md` (911 linhas)
-- [x] `guide/forms/signals/form-logic.md` (735 linhas)
+- [x] `guide/forms/signals/form-logic.md` (736 linhas)
 - [x] `guide/forms/signals/form-submission.md` (328 linhas)
 - [x] `guide/forms/signals/migration.md` (530 linhas)
 - [x] `guide/forms/signals/models.md` (465 linhas)
@@ -225,7 +225,7 @@ planos de `plan/`, que ficam como histórico.
 
 - [x] `guide/http/http-resource.md` (140 linhas)
 - [x] `guide/http/interceptors.md` (292 linhas)
-- [x] `guide/http/making-requests.md` (686 linhas)
+- [x] `guide/http/making-requests.md` (692 linhas)
 - [x] `guide/http/overview.md` (21 linhas)
 - [x] `guide/http/setup.md` (116 linhas)
 - [x] `guide/http/testing.md` (229 linhas)
@@ -259,13 +259,13 @@ planos de `plan/`, que ficam como histórico.
 - [x] `guide/routing/data-fetching-with-resources.md` (406 linhas)
 - [x] `guide/routing/data-resolvers.md` (357 linhas)
 - [x] `guide/routing/define-routes.md` (404 linhas)
-- [x] `guide/routing/error-boundaries.md` (183 linhas)
+- [x] `guide/routing/error-boundaries.md` (184 linhas)
 - [x] `guide/routing/lifecycle-and-events.md` (244 linhas)
 - [x] `guide/routing/loading-strategies.md` (98 linhas)
 - [x] `guide/routing/navigate-to-routes.md` (274 linhas)
 - [x] `guide/routing/overview.md` (35 linhas)
 - [x] `guide/routing/read-route-state.md` (356 linhas)
-- [x] `guide/routing/redirecting-routes.md` (173 linhas)
+- [x] `guide/routing/redirecting-routes.md` (175 linhas)
 - [x] `guide/routing/rendering-strategies.md` (140 linhas)
 - [x] `guide/routing/route-guards.md` (233 linhas)
 - [x] `guide/routing/route-transition-animations.md` (217 linhas)
@@ -324,7 +324,7 @@ planos de `plan/`, que ficam como histórico.
 - [x] `introduction/essentials/dependency-injection.md` (60 linhas)
 - [x] `introduction/essentials/next-steps.md` (34 linhas)
 - [x] `introduction/essentials/overview.md` (28 linhas)
-- [x] `introduction/essentials/signal-forms.md` (278 linhas)
+- [x] `introduction/essentials/signal-forms.md` (274 linhas)
 - [x] `introduction/essentials/signals.md` (83 linhas)
 - [x] `introduction/essentials/templates.md` (152 linhas)
 - [x] `introduction/installation.md` (146 linhas)
@@ -384,7 +384,7 @@ planos de `plan/`, que ficam como histórico.
 - [x] `tools/cli/schematics.md` (124 linhas)
 - [x] `tools/cli/serve.md` (76 linhas)
 - [x] `tools/cli/setup-local.md` (181 linhas)
-- [x] `tools/cli/template-typecheck.md` (304 linhas)
+- [x] `tools/cli/template-typecheck.md` (305 linhas)
 
 ### `tools/devtools` (6/6)
 
@@ -485,7 +485,7 @@ planos de `plan/`, que ficam como histórico.
 - [x] `tutorials/signals/steps/8-using-signals-with-directives/README.md` (105 linhas)
 - [x] `tutorials/signals/steps/9-query-child-elements-with-signal-queries/README.md` (67 linhas)
 
-### `reference/errors` (69/69)
+### `reference/errors` (70/70)
 
 - [x] `reference/errors/NG0100.md` (21 linhas)
 - [x] `reference/errors/NG01002.md` (48 linhas)
@@ -494,6 +494,7 @@ planos de `plan/`, que ficam como histórico.
 - [x] `reference/errors/NG01203.md` (27 linhas)
 - [x] `reference/errors/NG01354.md` (68 linhas)
 - [x] `reference/errors/NG01902.md` (28 linhas)
+- [x] `reference/errors/NG01904.md` (36 linhas)
 - [x] `reference/errors/NG0200.md` (13 linhas)
 - [x] `reference/errors/NG0201.md` (21 linhas)
 - [x] `reference/errors/NG0203.md` (64 linhas)
@@ -555,7 +556,7 @@ planos de `plan/`, que ficam como histórico.
 - [x] `reference/errors/NG8022.md` (76 linhas)
 - [x] `reference/errors/NG8023.md` (48 linhas)
 - [x] `reference/errors/NG8024.md` (52 linhas)
-- [x] `reference/errors/overview.md` (77 linhas)
+- [x] `reference/errors/overview.md` (81 linhas)
 
 ### `reference/extended-diagnostics` (19/19)
 

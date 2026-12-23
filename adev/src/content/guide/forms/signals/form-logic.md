@@ -19,8 +19,8 @@ As regras vinculam lógica reativa a campos específicos do seu formulário. A m
 
 ```ts
 const orderForm = form(this.orderModel, (schemaPath) => {
-  disabled(schemaPath.couponCode, {when: ({valueOf}) => valueOf(schemaPath.total) < 50});
-  //~~~~~~ ~~~~~~~~~~~~~~~~~~~~~  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  disabled(schemaPath.couponCode, {when: ({valueOf}) => (valueOf(schemaPath.total) ?? 0) < 50});
+  //~~~~~~ ~~~~~~~~~~~~~~~~~~~~~  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   //regra   caminho                 função de lógica reativa
 });
 ```
@@ -93,13 +93,13 @@ import {form, FormField, disabled} from '@angular/forms/signals';
   `,
 })
 export class Order {
-  orderModel = signal({
+  orderModel = signal<{total: number | null; couponCode: string}>({
     total: 25,
     couponCode: '',
   });
 
   orderForm = form(this.orderModel, (schemaPath) => {
-    disabled(schemaPath.couponCode, {when: ({valueOf}) => valueOf(schemaPath.total) < 50});
+    disabled(schemaPath.couponCode, {when: ({valueOf}) => (valueOf(schemaPath.total) ?? 0) < 50});
   });
 }
 ```
@@ -138,7 +138,7 @@ import {form, FormField, disabled} from '@angular/forms/signals';
   `,
 })
 export class Order {
-  orderModel = signal({
+  orderModel = signal<{total: number | null; couponCode: string}>({
     total: 25,
     couponCode: '',
   });
@@ -146,7 +146,7 @@ export class Order {
   orderForm = form(this.orderModel, (schemaPath) => {
     disabled(schemaPath.couponCode, {
       when: ({valueOf}) =>
-        valueOf(schemaPath.total) < 50 ? 'O pedido precisa ser de R$ 50 ou mais para usar um cupom' : false,
+        (valueOf(schemaPath.total) ?? 0) < 50 ? 'O pedido precisa ser de R$ 50 ou mais para usar um cupom' : false,
     });
   });
 }
@@ -170,7 +170,8 @@ orderForm = form(this.orderModel, (schemaPath) => {
       !valueOf(schemaPath.hasAccount) ? 'Você precisa ter uma conta para usar códigos promocionais' : false,
   });
   disabled(schemaPath.promoCode, {
-    when: ({valueOf}) => (valueOf(schemaPath.total) < 25 ? 'O pedido deve ser de pelo menos R$ 25' : false),
+    when: ({valueOf}) =>
+      (valueOf(schemaPath.total) ?? 0) < 25 ? 'O pedido deve ser de pelo menos R$ 25' : false,
   });
 });
 ```
@@ -538,7 +539,7 @@ import {form, FormField, required, min, max} from '@angular/forms/signals';
   `,
 })
 export class Age {
-  ageModel = signal({age: 0});
+  ageModel = signal<{age: number | null}>({age: 0});
 
   ageForm = form(this.ageModel, (schemaPath) => {
     required(schemaPath.age);
@@ -575,7 +576,7 @@ import {form, FormField, max} from '@angular/forms/signals';
   `,
 })
 export class Inventory {
-  inventoryModel = signal({
+  inventoryModel = signal<{item: string; quantity: number | null}>({
     item: 'widget',
     quantity: 0,
   });

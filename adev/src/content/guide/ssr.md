@@ -538,7 +538,7 @@ withHttpTransferCacheOptions({
 });
 ```
 
-Use isso somente quando as requisições `POST` forem **idempotentes** e seguras para reutilizar entre a renderização no servidor e no cliente.
+Use isso somente quando as requisições `POST` forem **idempotentes** e seguras para reutilizar entre a renderização no servidor e no cliente. Requisições com corpos `ArrayBuffer`, `Blob` ou `FormData` nunca são armazenadas em cache.
 
 ### `includeRequestsWithAuthHeaders`
 

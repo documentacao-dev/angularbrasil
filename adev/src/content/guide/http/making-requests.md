@@ -225,7 +225,11 @@ http
   .subscribe((event) => {
     switch (event.type) {
       case HttpEventType.DownloadProgress:
-        console.log('Downloaded ' + event.loaded + ' out of ' + event.total + ' bytes');
+        if (event.total !== undefined) {
+          console.log('Downloaded ' + event.loaded + ' out of ' + event.total + ' bytes');
+        } else {
+          console.log('Downloaded ' + event.loaded + ' bytes');
+        }
         break;
       case HttpEventType.Response:
         console.log('Finished downloading!');
@@ -233,6 +237,8 @@ http
     }
   });
 ```
+
+`event.total` pode ser `undefined` quando o tamanho do corpo da resposta não é conhecido antecipadamente, por exemplo para uma resposta comprimida ou uma resposta sem o header `Content-Length`.
 
 <docs-callout important title="Valor literal para `observe`">
 Como o valor de `observe` afeta o tipo retornado por `HttpClient`, ele deve ter um tipo literal e não um tipo `string`.
@@ -246,7 +252,7 @@ Cada `HttpEvent` relatado no fluxo de eventos tem um `type` que distingue o que 
 | -------------------------------- | ---------------------------------------------------------------------------------- |
 | `HttpEventType.Sent`             | A requisição foi despachada para o servidor                                        |
 | `HttpEventType.UploadProgress`   | Um `HttpUploadProgressEvent` informando o progresso no upload do corpo da requisição |
-| `HttpEventType.ResponseHeader`   | O cabeçalho da resposta foi recebido, incluindo status e headers                   |
+| `HttpEventType.ResponseHeader`   | Os headers da resposta foram recebidos, incluindo o status                         |
 | `HttpEventType.DownloadProgress` | Um `HttpDownloadProgressEvent` informando o progresso no download do corpo da resposta |
 | `HttpEventType.Response`         | A resposta inteira foi recebida, incluindo o corpo da resposta                     |
 | `HttpEventType.User`             | Um evento personalizado de um interceptor HTTP.                                    |
